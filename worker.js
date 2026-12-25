@@ -44,10 +44,10 @@ const steps = {
     filename:'Platinum-Reforged-ITA-v0.7.3-beta.nds'
   },
   quetzal: {
-    url:'patch/Quetzal-ITA-7B20-da-Emerald-USA.bps',output:32*MB,
-    filename:'Pokemon-Quetzal-ITA-7B20.gba',
-    title:'Quetzal ITA 7B20', bytes:15331477, from:'1F1C08FB', to:'05112FD8',
-    sha:'c308820b84f41c0fe5c397df7067572809366a27116c963d5f27d42962cee653'
+    url:'patch/Quetzal-ITA-7B22-da-Emerald-USA.bps',output:32*MB,
+    filename:'Pokemon-Quetzal-ITA-7B22.gba',
+    title:'Quetzal ITA 7B22', bytes:15452371, from:'1F1C08FB', to:'5658A592',
+    sha:'7b932669cfbd84b96fe0d2d1b4fdb1f4ebd0ae7cdf345cdebeb374eee842c160'
   }
 };
 let sent='';
@@ -169,7 +169,7 @@ async function run({file,edition}) {
   if (!file.name.toLowerCase().endsWith(gba?'.gba':'.nds')) throw Error('Seleziona un file '+(gba?'.gba per Quetzal.':'.nds per Nintendo DS.'));
   if (gba && file.size===32*MB) {
     const code=hex(crc32(readLocal(file,0,file.size)));
-    if (code==='05112FD8') throw Error('Hai già Quetzal ITA 7B20. Apri direttamente questo file nel tuo emulatore GBA.');
+    if (code===steps.quetzal.to) throw Error('Hai già '+steps.quetzal.title+'. Apri direttamente questo file nel tuo emulatore GBA.');
   }
   if (heart) {
     if (![128*MB,207937504,221700636].includes(file.size)) throw Error('Usa HeartGold USA da 128 MiB o Heartfelt Gold 1.0.15 in inglese. Estrai prima il file .nds completo.');
