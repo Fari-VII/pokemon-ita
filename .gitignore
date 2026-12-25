@@ -1,0 +1,11 @@
+*.nds
+*.gba
+*.sav
+*.dsv
+*.zip
+*.rar
+*.apk
+*.exe
+*.log
+Thumbs.db
+.DS_Store
