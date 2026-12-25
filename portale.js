@@ -55,7 +55,6 @@ function setupPicker(picker) {
   const input=get('input[type=file]'), drop=get('.drop'), initial=get('.initial'), feedback=get('.feedback');
   const status=get('.status'), progress=get('progress'), save=get('.result'), reset=get('.reset');
   const options=parent.querySelectorAll('input[type=radio]');
-  const hint=get('.initial small');
   const edition=()=>parent.querySelector('input:checked')?.value || picker.dataset.game;
   let job=null, url=null;
   function clear() {
@@ -93,7 +92,7 @@ function setupPicker(picker) {
     options.forEach(i=>i.disabled=true);
     try {
       if (!window.isSecureContext || !window.Worker || !window.crypto?.subtle) throw Error();
-      const worker=new Worker('worker.js?v=5');
+      const worker=new Worker('worker.js?v=6');
       job=worker;
       worker.onerror=()=>{if (job===worker) finish(false,'Elaborazione interrotta. Libera memoria o usa un browser aggiornato su PC.');};
       worker.onmessage=({data})=>{
@@ -121,11 +120,9 @@ function setupPicker(picker) {
         'Inquadratura standard, consigliata su PC se aumenti la risoluzione interna dell’emulatore.';
       return;
     }
-    const def=edition()==='definitive';
-    parent.querySelector('.edition-note').textContent=def ?
-      'La pagina applica prima la Standard e poi la Definitive. Se hai già la Standard aggiornata, puoi partire da quella.' :
-      'La traduzione italiana di Boundless v1.1.0 con la correzione dei Box.';
-    hint.textContent=def?'Nero 2 ENG, Boundless 1.1.0 ENG o Standard ITA con correzione Box · 512 MiB':'Nero 2 in inglese o Boundless v1.1.0 ENG · 512 MiB';
+    parent.querySelector('.edition-note').textContent=edition()==='definitive' ?
+      'La mod di FariVII con incontri visibili sulla mappa e sfondi 3D.' :
+      'La versione originale di Boundless Black 2 v1.1.0 tradotta in italiano.';
   });
   get('.choose').addEventListener('click',()=>input.click());
   input.addEventListener('change',()=>start(input.files[0]));

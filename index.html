@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/ball.svg" type="image/svg+xml">
   <link rel="preload" href="assets/jersey10.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="stile.css?v=5">
-  <script src="portale.js?v=5" defer></script>
+  <script src="portale.js?v=6" defer></script>
 </head>
 <body id="inizio">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5.5zM8 12l3 3 5-6"/></symbol><symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01"/></symbol><symbol id="cart" viewBox="0 0 24 24"><path d="M5 2h12l3 3v17H4V2zM8 2v8h8V2M8 22v-7h8v7m-4-7v7"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol><symbol id="share" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4l10-1.4V11H1zm12-1.7L23 1v10H13zM1 13h10v8.4L1 20zm12 0h10v10l-10-1.4z"/></symbol><symbol id="android" viewBox="0 0 24 24"><path d="m6 7-2-4m14 4 2-4M2 17a10 10 0 0 1 20 0zM8 13h.1m7.9 0h.1"/></symbol><symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 5 5 11 .5 4-3 5-5 2l-2-3H9l-2 3c-2 3-5.5 2-5-2C3 10 4 5 7 5zm-.5 3v5M4 10.5h5m8-1.5h.2M15 12h.2"/></symbol></svg>
@@ -70,14 +70,14 @@
     <div class="choice"><label><input type="radio" name="edition" value="standard" checked><span>Standard ITA</span></label>
     <label><input type="radio" name="edition" value="definitive"><span>Definitive ITA</span></label></div>
   </fieldset>
-  <p class="edition-note">La traduzione italiana di Boundless v1.1.0 con la correzione dei Box.</p>
+  <p class="edition-note">La versione originale di Boundless Black 2 v1.1.0 tradotta in italiano.</p>
   <div class="picker" data-game="boundless">
   <input hidden type="file" id="file-boundless" accept=".nds">
   <div class="drop">
     <div class="initial">
       <button type="button" class="button choose"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
       <span class="drag">oppure trascinalo qui</span>
-      <small>Nero 2 in inglese o Boundless v1.1.0 ENG · 512 MiB</small>
+      <small>Nero 2 in inglese o Boundless 1.1.0 in inglese · 512 MiB</small>
     </div>
     <div class="feedback" hidden>
       <b class="status" role="status" aria-live="polite"></b>
@@ -88,24 +88,25 @@
   </div>
   <div class="trust"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Il file resta sul tuo dispositivo.</div>
 </div>
-  <details class="manual"><summary>Preferisci applicare le patch a mano?</summary>
+  <details class="manual"><summary>Preferisci applicare la patch a mano?</summary>
   <p>Se parti da Nero 2 in inglese, crea prima la v1.1.0 sul <a target="_blank" rel="noopener noreferrer" href="https://magickappy.github.io/boundless-black-2/download/">sito di magickappy<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Scegli il file .nds e premi <b>Apply patch</b>. Controlla che la versione indicata sia la 1.1.0.</p>
-  <p>Apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. In <b>ROM file</b> scegli la base, in <b>Patch file</b> seleziona la patch corrispondente e premi <b>Apply patch</b>. Salva ogni risultato con un nome diverso.</p>
-  <ol><li><a href="patch/01-BB2-1.1.0-ENG-a-Standard-ITA.xdelta" download>Patch 01 · Standard ITA (8 MB)</a><br>Applicala a Boundless v1.1.0 ENG.</li>
-  <li><a href="patch/02-BB2-1.1.0-Standard-ITA-a-Definitive-ITA.xdelta" download>Patch 02 · Definitive ITA (26 MB)</a><br>Solo per la Definitive. Usa come base il risultato della patch 01.</li></ol></details></div>
+  <p>Scarica una sola patch italiana per Boundless 1.1.0 in inglese.</p>
+  <ul><li><a href="patch/01-BB2-1.1.0-ENG-a-Standard-ITA.xdelta" download>Standard ITA (8 MB)</a></li>
+  <li><a href="patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta" download>Definitive ITA (34 MB)</a></li></ul>
+  <p>Apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. In <b>ROM file</b> scegli Boundless 1.1.0 in inglese. In <b>Patch file</b> scegli la patch italiana che hai scaricato. Premi <b>Apply patch</b> e salva il risultato con un nome nuovo.</p></details></div>
       <div class="guide" id="guida-boundless">
         <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h3>
-        <ol class="steps"><li><b>Prepara il file di partenza</b><p>Usa una copia completa di <strong>Pokémon Black Version 2</strong> in inglese (USA/Europa). Se è in un archivio, estrai il file <strong>.nds</strong>.</p>
+        <ol class="steps"><li><b>Prepara il file di partenza</b><p>Usa <strong>Nero 2 in inglese</strong> (Pokémon Black Version 2, USA/Europa) oppure <strong>Boundless 1.1.0 in inglese</strong>. Se il gioco è in un archivio, estrai il file <strong>.nds</strong>.</p>
  <p><a target="_blank" rel="noopener noreferrer" href="https://dsi.cfw.guide/it_IT/dumping-game-cards.html">Come copiare la tua cartuccia DS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p></li>
- <li><b>Scegli Standard o Definitive</b><p>Premi <strong>Scegli file .nds</strong>. La pagina scarica la patch originale dal <a target="_blank" rel="noopener noreferrer" href="https://magickappy.github.io/boundless-black-2/download/">sito di magickappy<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> e applica quelle italiane in ordine. Se hai già Boundless v1.1.0 in inglese, puoi selezionarlo direttamente.</p></li>
+ <li><b>Scegli Standard o Definitive</b><p>Premi <strong>Scegli file .nds</strong> e seleziona il gioco in inglese. Se parti da Nero 2, la pagina scarica prima la patch originale dal <a target="_blank" rel="noopener noreferrer" href="https://magickappy.github.io/boundless-black-2/download/">sito di magickappy<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. La patch italiana che hai scelto si applica automaticamente.</p></li>
  <li><b>Scarica il risultato e gioca</b><p>Lascia aperta la pagina fino alla conferma. Scarica il nuovo file .nds e aprilo con <a target="_blank" rel="noopener noreferrer" href="https://melonds.kuribo64.net/downloads.php">melonDS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Conserva una copia del tuo .sav prima di cambiare versione.</p></li></ol>
         <details><summary>Che differenza c’è tra le due edizioni?</summary>
- <p>La <b>Standard</b> traduce l’esperienza di Boundless Black 2. La <b>Definitive</b> aggiunge opzioni come gli incontri visibili sulla mappa e gli sfondi 3D. Scopri le funzioni sul <a target="_blank" rel="noopener noreferrer" href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/">sito della Definitive Edition<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>.</p>
- <p>Per giocare in italiano basta scegliere l’edizione qui sopra e selezionare il file. Se parti da Nero 2, il browser scarica circa 84 MB per la Standard o 110 MB per la Definitive.</p></details>
+ <p>La <b>Standard</b> è la traduzione italiana di Boundless Black 2. La <b>Definitive ITA</b>, creata da FariVII, aggiunge opzioni come gli incontri visibili sulla mappa e gli sfondi 3D.</p>
+ <p>Entrambe le edizioni partono dagli stessi due file inglesi. Se parti da Nero 2, il browser scarica circa 84 MB per la Standard o 111 MB per la Definitive.</p></details>
  <details><summary>Quali versioni vengono riconosciute?</summary>
- <p>Usa file da 512 MiB senza riduzione delle dimensioni. Il controllo CRC32 identifica il contenuto anche se hai rinominato il file.</p>
- <dl><dt>Nero 2 in inglese</dt><dd>D4427FD1</dd><dt>Boundless 1.1.0 ENG</dt><dd>EDD59D15</dd><dt>Standard ITA con correzione Box</dt><dd>4457580C</dd><dt>Definitive ITA</dt><dd>E6C0A969</dd></dl>
- <p>Hai già la Standard con la correzione Box? Seleziona Definitive ITA e scegli la tua Standard. Con la vecchia Standard 15 (<code>EE48259D</code>) o la 1.0.9 riparti da uno dei file inglesi.</p></details>
+ <p>Per entrambe le edizioni puoi scegliere uno di questi due file .nds da 512 MiB. Il sito riconosce il gioco dal codice CRC32 anche se hai rinominato il file.</p>
+ <dl><dt>Nero 2 in inglese</dt><dd>D4427FD1</dd><dt>Boundless 1.1.0 in inglese</dt><dd>EDD59D15</dd></dl>
+ </details>
       </div>
     </div>
   </section>
@@ -282,7 +283,7 @@
     <details><summary>Dove trovo i giochi di partenza?</summary>
       <p>Per le patch ti serve una copia del gioco di partenza, chiamata ROM. Usa le versioni in inglese. La ROM originale non è inclusa nelle patch.</p>
       <ul>
-        <li><a href="#boundless">Boundless Black 2</a> richiede Pokémon Black Version 2 USA/Europa o Boundless 1.1.0 in inglese.</li>
+        <li><a href="#boundless">Boundless Black 2</a> richiede Nero 2 in inglese (USA/Europa) o Boundless 1.1.0 in inglese.</li>
         <li><a href="#quetzal">Quetzal</a> richiede Pokémon Emerald Version USA/Europa.</li>
         <li><a href="#heartfelt">Heartfelt Gold</a> richiede HeartGold USA o Heartfelt Gold 1.0.15 in inglese.</li>
         <li><a href="#platinum">Platinum Reforged</a> richiede Platinum USA Rev. 1.</li>
@@ -300,7 +301,7 @@
     </details>
     <details id="crediti"><summary>Progetti originali e crediti</summary>
       <p>Traduzioni italiane amatoriali di FariVII e della community. Progetto indipendente, senza affiliazione con Nintendo, Game Freak o The Pokémon Company.</p>
-      <p><a target="_blank" rel="noopener noreferrer" href="https://magickappy.github.io/boundless-black-2/">Boundless Black 2<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di magickappy. <a target="_blank" rel="noopener noreferrer" href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/">Definitive Edition<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di Background_Border_33. Dati delle mosse da Radical Red 4.1 di soupercell e del team Radical Red.</p>
+      <p><a target="_blank" rel="noopener noreferrer" href="https://magickappy.github.io/boundless-black-2/">Boundless Black 2<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di magickappy. Definitive ITA di FariVII. Dati delle mosse da Radical Red 4.1 di soupercell e del team Radical Red.</p>
       <p><a target="_blank" rel="noopener noreferrer" href="https://www.pokemonquetzal.app/es/">Pokémon Quetzal<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di Tenma e collaboratori.</p>
       <p><a target="_blank" rel="noopener noreferrer" href="https://trinsic64.github.io/Heartfelt-Gold/">Pokémon Heartfelt Gold<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di Trinsic64, realizzato con hg-engine. Traduzione italiana 1.0 di FariVII e della community.</p>
       <p><a target="_blank" rel="noopener noreferrer" href="https://smoldice.github.io/platinum-reforged-anvil/">Pokémon Platinum Reforged<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di smoldice e collaboratori. Edizione italiana basata sulla beta 0.7.3.</p>

@@ -21,9 +21,9 @@ const steps = {
     sha:'32e186b13132e38440107c8b612e6a4f3773aa25e151a3b560dea1a91e550ebf'
   },
   definitive: {
-    url:'patch/02-BB2-1.1.0-Standard-ITA-a-Definitive-ITA.xdelta',
-    title:'Definitive ITA', bytes:25778729, from:'4457580C', to:'E6C0A969',
-    sha:'3bc6be3fd9ef4c7f7e545ae58d9149a8cd20190d4a05a2489fcf33d0176abc81'
+    url:'patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta',
+    title:'Definitive ITA', bytes:34478693, from:'EDD59D15', to:'E6C0A969',
+    sha:'1d770139f73aaf6a90103254ea07a9de9037a6f1d205d5ed605246d9466fc5ca'
   },
   heartDefault:{
     url:heartURL+'.xdelta',title:'Heartfelt Gold · Default',bytes:39597405,output:207937504,
@@ -156,15 +156,10 @@ function route(code,edition) {
     if (code==='1F1C08FB') return [steps.quetzal];
     throw Error('File incompatibile (CRC32 '+code+'). Serve Emerald in inglese USA/Europe, senza modifiche. Smeraldo italiano e Quetzal già installato non vanno bene.');
   }
-  if (code==='E6C0A969') throw Error('Hai già la Definitive ITA aggiornata. Per creare la Standard riparti da Nero 2 o da Boundless v1.1.0 in inglese.');
-  if (code==='4457580C' && edition==='standard') throw Error('Hai già la Standard ITA aggiornata. Puoi aprirla in melonDS o scegliere Definitive ITA.');
-  if (code==='EE48259D') throw Error('Questa è la Standard 15 precedente alla correzione Box. Riparti dal file inglese di Nero 2 o di Boundless v1.1.0.');
-  if (['362B6CC1','4CF04346','90013F3D','4AD7AB6F'].includes(code))
-    throw Error('Questa versione è precedente alla 1.1.0. Riparti da Nero 2 o da Boundless v1.1.0 in inglese e conserva il salvataggio.');
-  const order=[steps.original,steps.standard,steps.definitive];
-  const start=order.findIndex(s=>s.from===code);
-  if (start<0) throw Error('File incompatibile (CRC32 '+code+'). Controlla le versioni accettate nella guida e usa una copia senza altre modifiche.');
-  return order.slice(start,edition==='standard'?2:3);
+  const translation=edition==='definitive' ? steps.definitive : steps.standard;
+  if (code===steps.original.from) return [steps.original,translation];
+  if (code===steps.original.to) return [translation];
+  throw Error('File di partenza incompatibile. Scegli Nero 2 in inglese oppure Boundless 1.1.0 in inglese.');
 }
 async function run({file,edition}) {
   const gba=edition==='quetzal';
