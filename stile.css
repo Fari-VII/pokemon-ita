@@ -11,7 +11,7 @@ button{border:none;background:none;cursor:pointer;padding:0}
 a{color:var(--blue);font-weight:850;text-underline-offset:3px;text-decoration-thickness:1.4px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #ef7c08;outline-offset:4px}
-.wrap{width:min(1120px,91%);margin:auto}
+.wrap{width:min(1190px,93%);margin:auto}
 .icon{display:inline-block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
 p a .icon{width:15px;height:15px;margin-left:1px;vertical-align:-2px;stroke-width:2.6}
 h1,h2,h3,p,ol,fieldset{margin:0}
@@ -37,23 +37,28 @@ header{background:#fff;border-bottom:3px solid var(--ink)}
 .hero i:before,.hero i:after{content:"";position:absolute;background:var(--ink);clip-path:polygon(40% 0,60% 0,60% 20%,80% 20%,80% 40%,100% 40%,100% 60%,80% 60%,80% 80%,60% 80%,60% 100%,40% 100%,40% 80%,20% 80%,20% 60%,0 60%,0 40%,20% 40%,20% 20%,40% 20%)}
 .hero i:before{width:25px;height:25px;background:#ffb413;top:2px;right:0}
 .hero i:after{width:12px;height:12px;background:#5285ef;bottom:0;left:1px}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
 .game,.panel,.faq{background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);border-radius:20px}
-.game{display:block;position:relative;transition:transform .17s,box-shadow .17s}
-.art{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:16px 16px 0 0;aspect-ratio:2.28;border-bottom:3px solid var(--ink)}
+.game{display:flex;flex-direction:column;position:relative;transition:transform .17s,box-shadow .17s}
+.art{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:16px 16px 0 0;aspect-ratio:1.55;border-bottom:3px solid var(--ink)}
 .art i{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #11183b55)}
 .boundless .art{background:#4b4ba2 url(assets/unima.svg) center/cover}
 .dragon{height:98%;aspect-ratio:1;right:6%;bottom:0;background:left center/auto 100% url(assets/kyurem.png)}
 .quetzal .art{background:#23879c url(assets/paesaggio.png) center/cover;image-rendering:pixelated}
 .bird{height:81%;aspect-ratio:176/117;right:6%;top:13%;background:center/contain url(assets/uccello.png)}
-.anil .art{background:#7fbcf6 url(assets/costa.png) right 67%/145% auto}
+.anil .art{background:#7fbcf6 url(assets/costa.png) right 67%/182% auto}
+.heartfelt .art{background:#ff9949 url(assets/johto.svg) center/cover}
+.platinum .art{background:#56215e url(assets/sinnoh.svg) center/cover}
+.hooh,.giratina{height:86%;aspect-ratio:1;right:4%;bottom:3%;background:left center/auto 100% url(assets/hooh.png)}
+.giratina{height:89%;right:5%;background-image:url(assets/giratina.png)}
 .trainer{height:65%;aspect-ratio:1;right:16%;bottom:0;background:0 100%/400% 400% url(assets/allenatore.png)}
 .pika{height:36%;aspect-ratio:1;right:8%;bottom:0;background:left center/auto 100% url(assets/pikachu.png)}
-.tag{position:absolute;top:12px;left:12px;background:#142345ed;color:white;border:1px solid #ffffff44;font-size:12px;font-weight:900;letter-spacing:.35px;padding:4px 10px;border-radius:7px}
-.label{padding:15px 18px;justify-content:space-between;gap:6px}
-.name{display:block;font-size:clamp(26px,2.52vw,36px);line-height:1.02}
-.label small{font-weight:800;color:var(--muted);font-size:14px;display:block;margin-top:3px}
-.label i{border-radius:50%;border:2px solid var(--ink);flex:none;width:34px;height:34px;background:#f0f5ff;justify-content:center}
+.tag{position:absolute;top:8px;left:8px;background:#142345ed;color:white;border:1px solid #ffffff44;font-size:11px;font-weight:900;letter-spacing:.25px;padding:3px 7px;border-radius:7px}
+.label{flex:1;padding:13px 10px;justify-content:space-between;gap:4px}
+.name{display:block;font-size:clamp(21px,2.03vw,26px);line-height:1.02}
+.label small{font-weight:800;color:var(--muted);font-size:13px;display:block;margin-top:3px}
+.label i{border-radius:50%;border:2px solid var(--ink);flex:none;width:25px;height:25px;background:#f0f5ff;justify-content:center}
+.label i .icon{width:16px;height:16px}
 .label .icon{stroke-width:3}
 .game[aria-current=true] .label{background:#e8f0ff;border-radius:0 0 16px 16px}
 .game[aria-current=true]{box-shadow:0 5px 0 var(--ink),0 0 0 4px #5687fb,0 5px 0 4px #5687fb}
@@ -62,7 +67,7 @@ header{background:#fff;border-bottom:3px solid var(--ink)}
 @media (hover:hover){.game:hover{transform:translateY(-4px)}.game:hover .label i{background:var(--blue);color:white}}
 .panel{margin-top:37px;overflow:hidden}
 .panelhead{padding:21px 31px;gap:13px;border-bottom:2px solid var(--line)}
-.badge{font-size:14px;font-weight:950;color:#214ba9;background:#e8f0ff;padding:3px 11px;border-radius:7px}
+.badge{font-size:14px;font-weight:950;color:#214ba9;background:#e8f0ff;padding:3px 11px;border-radius:7px;white-space:nowrap}
 .copy{margin-left:auto;gap:7px;font-size:14px;font-weight:850;min-height:36px;color:#425674}
 .copy .icon{width:18px}
 .split{display:grid;grid-template-columns:1fr 1.05fr}
@@ -131,6 +136,13 @@ code,details{overflow-wrap:anywhere}
 .faq p{max-width:90ch}
 footer .wrap{padding:0 0 36px;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px}
 footer a{white-space:nowrap}
+@media(min-width:761px) and (max-width:1279px){
+  .games{gap:13px}.label i{display:none}.label{justify-content:center;text-align:center;padding:11px 3px}
+  .label .name{font-size:clamp(18px,2.16vw,27px);text-wrap:balance}
+  .game .art{aspect-ratio:1.35}.game .tag{font-size:10px;top:5px;left:5px;padding:2px 6px}
+  .art .bird{height:70%;top:23%}.art .dragon{height:88%}.art .giratina,.art .hooh{height:82%}
+  .anil .art{background-size:205% auto}
+}
 @media(max-width:980px){
   .wrap{width:93%}.games{gap:15px}.label{padding:13px 10px}.label i{width:27px;height:27px}.label .icon{width:17px}
   .tag{font-size:10px;left:6px;top:6px;padding:3px 6px}
@@ -145,10 +157,11 @@ footer a{white-space:nowrap}
   .hero h1{font-size:clamp(40px,9vw,62px);gap:10px;letter-spacing:-.4px;text-shadow:0 3px #c3d6f7}
   .hero p{font-size:16px;max-width:395px;margin:7px auto 0}
   .hero i{transform:scale(.75)}.hero i:last-child{transform:scale(-.75,.75)}
-  .games{gap:12px}.game{box-shadow:0 3px var(--ink);border-radius:13px;border-width:2px}
+  .games{gap:14px 12px;grid-template-columns:repeat(6,minmax(0,1fr))}.game{grid-column:span 2;box-shadow:0 3px var(--ink);border-radius:13px;border-width:2px}
+  .game.heartfelt{grid-column:2/span 2}
   .game[aria-current=true]{box-shadow:0 3px var(--ink),0 0 0 3px #5687fb,0 3px 0 3px #5687fb}
   .game[aria-current=true] .label{border-radius:0 0 11px 11px}
-  .art{aspect-ratio:1.55;border-width:2px;border-radius:11px 11px 0 0}
+  .art{aspect-ratio:1.95;border-width:2px;border-radius:11px 11px 0 0}
   .art .tag,.label small,.label i{display:none}
   .art .dragon{height:94%;right:5%}.art .bird{width:88%;height:90%}
   .anil .art{background-size:185% auto}.art .trainer{right:15%}.art .pika{right:4%}
@@ -167,7 +180,7 @@ footer a{white-space:nowrap}
   .hero{padding:24px 0 20px}.hero h1{font-size:10.8vw;gap:5px}.hero p{font-size:15px;padding:0 12px}
   .hero i{margin:0 -4px;transform:scale(.58)}.hero i:last-child{transform:scale(-.58,.58)}
   .top nav{gap:15px}.top nav a{font-size:14px}.top nav a .icon{display:none}
-  .games{gap:9px}.art{aspect-ratio:1.28}.label{min-height:52px;padding:6px 3px}.name{font-size:clamp(17px,5vw,22px)}
+  .games{gap:14px 9px}.art{aspect-ratio:1.6}.label{min-height:51px;padding:5px 3px}.name{font-size:clamp(17px,5vw,22px)}
   .anil .art{background-size:215% auto}.art .trainer{height:59%;right:16%}.art .pika{height:33%;right:1%}
   .art .dragon{height:91%;right:9%}.art .bird{width:98%;right:0;top:4%}
   .panel,.faq{border-width:2px}.panelhead{padding:11px 12px 11px 16px;gap:7px}

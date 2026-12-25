@@ -90,7 +90,7 @@ for (let mode=0; mode<9; mode++)
     for (let m=4; m<=(mode<6 ? 6 : 4); m++) codes.push([[ADD,n],[mode,m]]);
 for (let mode=0; mode<9; mode++) codes.push([[mode,4],[ADD,1]]);
 
-function xdelta(source, patch, progress) {
+function xdelta(source, patch, progress, targetSize=source.size) {
   const header = new Cursor(patch), copyFrom = sourceReader(source);
   check(header.byte()===214 && header.byte()===195 && header.byte()===196 && header.byte()===0);
   const flags=header.byte();
@@ -105,7 +105,7 @@ function xdelta(source, patch, progress) {
     const start = kind&1 ? header.int() : 0;
     check(start+srcLen <= source.size);
     const window = header.take(header.int()), length = window.int();
-    check(length>0 && length<=8*MB && size+length<=source.size && window.byte()===0);
+    check(length>0 && length<=8*MB && size+length<=targetSize && window.byte()===0);
     const dl=window.int(), il=window.int(), al=window.int();
     const checksum = kind&4 ? new DataView(patch.buffer,patch.byteOffset+window.take(4).at,4).getUint32(0) : null;
     const data=window.take(dl), ins=window.take(il), addr=window.take(al);
@@ -147,8 +147,8 @@ function xdelta(source, patch, progress) {
     crc=crc32(out,crc);
     size+=length;
     parts.push(new Blob([out]));
-    progress(size/source.size);
+    progress(size/targetSize);
   }
-  check(size===source.size);
+  check(size===targetSize);
   return { blob:new Blob(parts,{type:'application/octet-stream'}), code:hex(crc) };
 }

@@ -56,7 +56,7 @@ function setupPicker(picker) {
   const status=get('.status'), progress=get('progress'), save=get('.result'), reset=get('.reset');
   const options=parent.querySelectorAll('input[type=radio]');
   const hint=get('.initial small');
-  const edition=()=>parent.querySelector('input:checked')?.value || 'quetzal';
+  const edition=()=>parent.querySelector('input:checked')?.value || picker.dataset.game;
   let job=null, url=null;
   function clear() {
     job?.terminate();
@@ -93,7 +93,7 @@ function setupPicker(picker) {
     options.forEach(i=>i.disabled=true);
     try {
       if (!window.isSecureContext || !window.Worker || !window.crypto?.subtle) throw Error();
-      const worker=new Worker('worker.js');
+      const worker=new Worker('worker.js?v=5');
       job=worker;
       worker.onerror=()=>{if (job===worker) finish(false,'Elaborazione interrotta. Libera memoria o usa un browser aggiornato su PC.');};
       worker.onmessage=({data})=>{
@@ -115,6 +115,12 @@ function setupPicker(picker) {
   }
   for(const opt of options) opt.addEventListener('change',()=>{
     clear();
+    if (picker.dataset.game==='heartfelt') {
+      parent.querySelector('.edition-note').textContent=edition()==='heartZoom' ?
+        'Inquadratura ravvicinata, adatta a Nintendo DS e agli emulatori a risoluzione nativa.' :
+        'Inquadratura standard, consigliata su PC se aumenti la risoluzione interna dell’emulatore.';
+      return;
+    }
     const def=edition()==='definitive';
     parent.querySelector('.edition-note').textContent=def ?
       'La pagina applica prima la Standard e poi la Definitive. Se hai già la Standard aggiornata, puoi partire da quella.' :
