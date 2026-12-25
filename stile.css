@@ -93,6 +93,12 @@ legend{font-weight:950;font-size:18px;margin-bottom:10px;padding:0}
 .button .icon{width:24px;height:24px}
 .button:hover{background:#133fab;transform:translateY(-1px)}
 .button:active{transform:translateY(3px);box-shadow:none}
+.button.base-game{background:#fff;color:var(--blue);justify-content:flex-start;gap:12px;padding:9px 15px;margin-bottom:19px;border-color:var(--blue);box-shadow:0 3px 0 var(--blue);font-size:16px}
+.base-game small{display:block;color:var(--muted);font-size:13px;font-weight:800;margin-top:1px}
+.base-game .icon:last-child{margin-left:auto;width:17px;height:17px}
+.base-game:hover{background:#eef4ff}
+.button.base-game:active{box-shadow:none}
+@media(max-width:365px){.button.base-game{gap:7px;padding-inline:9px}.base-game small{font-size:12px}}
 .drag{margin-top:13px;color:var(--muted);font-size:14px}
 .drop small{margin-top:9px;font-size:14px;line-height:1.4;font-weight:850}
 .trust{gap:6px;justify-content:center;font-size:14px;font-weight:800;color:#236654;margin:14px 0 18px}
