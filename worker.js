@@ -38,10 +38,10 @@ const steps = {
   heartItalianDefault:{...heartItalian,from:'14ACEA0C',to:'FE70A62B',filename:'Heartfelt-Gold-v1.0.15-Default-ITA-1.0.nds'},
   heartItalianZoom:{...heartItalian,from:'484E134E',to:'CF86CE96',filename:'Heartfelt-Gold-v1.0.15-Zoomed-In-ITA-1.0.nds'},
   platinum:{
-    url:'patch/Platinum-Reforged-ITA-0.7.3-beta-da-Platinum-USA-Rev1.bps',
-    title:'Platinum Reforged ITA 0.7.3',bytes:44046418,output:256*MB,from:'69D628E8',to:'A0B84709',
-    sha:'774e3c5aa9455af0490b8b993e1a95ee6698287fbb9320727a52c8a94d721b63',
-    filename:'Platinum-Reforged-ITA-v0.7.3-beta.nds'
+    url:'patch/Platinum-Reforged-ITA-0.8.0-beta-da-Platinum-USA-Rev1.bps',
+    title:'Platinum Reforged ITA 0.8.0',bytes:42861281,output:256*MB,from:'69D628E8',to:'FDD75F17',
+    sha:'09d5386ecf1732a2d1c50cc06133c4cbf421b0a2ebf3d4a200bba00fc7420db9',
+    filename:'Platinum-Reforged-ITA-v0.8.0-beta.nds'
   },
   quetzal: {
     url:'patch/Quetzal-ITA-7B22-da-Emerald-USA.bps',output:32*MB,
@@ -147,9 +147,10 @@ function route(code,edition) {
     throw Error('File incompatibile (CRC32 '+code+'). Usa HeartGold USA senza modifiche o Heartfelt Gold 1.0.15 in inglese. La versione italiana di Oro HeartGold non è compatibile.');
   }
   if (edition==='platinum') {
-    if (code==='69D628E8') return [steps.platinum];
-    if (code==='A0B84709') throw Error('Hai già Platinum Reforged ITA 0.7.3 beta. Puoi aprirlo in melonDS.');
-    if (code==='6746587E') throw Error('Hai la beta italiana 0.7.2. Conserva il salvataggio e riparti da Platinum USA Rev. 1.');
+    if (code===steps.platinum.from) return [steps.platinum];
+    if (code===steps.platinum.to) throw Error('Hai già '+steps.platinum.title+' beta (revisione 2). Puoi aprire questo file in melonDS.');
+    if (['A0B84709','6746587E','78EF53C9'].includes(code)) throw Error('Hai una versione italiana precedente. Conserva il salvataggio e seleziona Platinum USA 1.1 (Rev. 1) senza modifiche per creare la 0.8.0 aggiornata.');
+    if (code==='66702C35') throw Error('Hai Reforged 0.8.0 in inglese. La patch include già Reforged. Scegli Platinum USA 1.1 (Rev. 1) senza modifiche.');
     throw Error('File incompatibile (CRC32 '+code+'). Serve Platinum USA Rev. 1 senza modifiche, in inglese. Platino in italiano e Reforged già installato non sono compatibili.');
   }
   if (edition==='quetzal') {
