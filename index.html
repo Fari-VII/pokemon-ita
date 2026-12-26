@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f8ff">
   <meta name="description" content="Applica le patch italiane di Boundless Black 2, Quetzal, Heartfelt Gold e Platinum Reforged nel browser. Scarica Pokémon Añil per Windows e Android.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'self' https://magickappy.github.io https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
@@ -17,7 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/ball.svg" type="image/svg+xml">
   <link rel="preload" href="assets/jersey10.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="stile.css?v=6">
+  <link rel="stylesheet" href="stile.css?v=7">
+  <script src="tema.js?v=1"></script>
   <script src="portale.js?v=7b22" defer></script>
 </head>
 <body id="inizio">
@@ -29,6 +31,16 @@
     <a class="guide-nav" href="#guida"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida</a>
     <a href="#aiuto"><svg class="icon" aria-hidden="true"><use href="#help"/></svg>Aiuto</a>
     <span class="lang"><i></i> ITA</span>
+    <button class="theme-switch" type="button" aria-label="Tema scuro" aria-pressed="false" hidden>
+      <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+      <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M10 3a9.3 9.3 0 1 0 11 11A8.3 8.3 0 0 1 10 3Z"/>
+        <path d="M17 3v5m-2.5-2.5h5" stroke-width="1.8"/>
+      </svg>
+    </button>
   </nav>
 </div></header>
 <main class="wrap">
