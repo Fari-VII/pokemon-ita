@@ -38,10 +38,10 @@ const steps = {
   heartItalianDefault:{...heartItalian,from:'14ACEA0C',to:'FE70A62B',filename:'Heartfelt-Gold-v1.0.15-Default-ITA-1.0.nds'},
   heartItalianZoom:{...heartItalian,from:'484E134E',to:'CF86CE96',filename:'Heartfelt-Gold-v1.0.15-Zoomed-In-ITA-1.0.nds'},
   platinum:{
-    url:'patch/Platinum-Reforged-ITA-0.8.0-beta-da-Platinum-USA-Rev1.bps',
-    title:'Platinum Reforged ITA 0.8.0',bytes:42861281,output:256*MB,from:'69D628E8',to:'FDD75F17',
-    sha:'09d5386ecf1732a2d1c50cc06133c4cbf421b0a2ebf3d4a200bba00fc7420db9',
-    filename:'Platinum-Reforged-ITA-v0.8.0-beta.nds'
+    url:'patch/Platinum-Reforged-ITA-0.8.1-beta-da-Platinum-USA-Rev1.bps',
+    title:'Platinum Reforged ITA 0.8.1',bytes:43035064,output:256*MB,from:'69D628E8',to:'31237F11',
+    sha:'473eeba35e4ad4056b4de24634cb79a950d821046b7f8ee50cf2ed16cad90599',
+    filename:'Platinum-Reforged-ITA-v0.8.1-beta.nds'
   },
   quetzal: {
     url:'patch/Quetzal-ITA-7B22-da-Emerald-USA.bps',output:32*MB,
@@ -148,9 +148,11 @@ function route(code,edition) {
   }
   if (edition==='platinum') {
     if (code===steps.platinum.from) return [steps.platinum];
-    if (code===steps.platinum.to) throw Error('Hai già '+steps.platinum.title+' beta (revisione 2). Puoi aprire questo file in melonDS.');
-    if (['A0B84709','6746587E','78EF53C9'].includes(code)) throw Error('Hai una versione italiana precedente. Conserva il salvataggio e seleziona Platinum USA 1.1 (Rev. 1) senza modifiche per creare la 0.8.0 aggiornata.');
-    if (code==='66702C35') throw Error('Hai Reforged 0.8.0 in inglese. La patch include già Reforged. Scegli Platinum USA 1.1 (Rev. 1) senza modifiche.');
+    if (code===steps.platinum.to) throw Error('Hai già '+steps.platinum.title+' beta. Puoi aprire questo file in melonDS.');
+    if (['6746587E','A0B84709','78EF53C9','FDD75F17','4989D168','AAE7F7F7','C26DBF62','0972AC6E','09A97847','EFDF76A7','C22ED6E6','1EC05D78'].includes(code)) {
+      throw Error('Hai una versione italiana precedente. Conserva il salvataggio e seleziona Platinum USA 1.1 (Rev. 1) senza modifiche per creare la 0.8.1 italiana.');
+    }
+    if (code==='66702C35'||code==='B5CCF118') throw Error('Hai Reforged in inglese. La patch include già Reforged. Scegli Platinum USA 1.1 (Rev. 1) senza modifiche.');
     throw Error('File incompatibile (CRC32 '+code+'). Serve Platinum USA Rev. 1 senza modifiche, in inglese. Platino in italiano e Reforged già installato non sono compatibili.');
   }
   if (edition==='quetzal') {
