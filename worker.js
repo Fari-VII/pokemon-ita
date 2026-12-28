@@ -21,9 +21,15 @@ const steps = {
     sha:'32e186b13132e38440107c8b612e6a4f3773aa25e151a3b560dea1a91e550ebf'
   },
   definitive: {
-    url:'patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta',
-    title:'Definitive ITA', bytes:34478693, from:'EDD59D15', to:'E6C0A969',
-    sha:'1d770139f73aaf6a90103254ea07a9de9037a6f1d205d5ed605246d9466fc5ca'
+    url:'patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta?v=d3bd5e56',
+    title:'Definitive ITA', bytes:31460366, from:'EDD59D15', to:'D3BD5E56',
+    sha:'3b429f906c435827efba9f88b6d5e6cc640db2e6afb12eef793c886d38b16b36'
+  },
+  definitiveNero2: {
+    url:'patch/BB2-Nero-2-ENG-a-Definitive-ITA-1.1.0-D3BD5E56.zip',
+    title:'Definitive ITA', bytes:85984267, from:'D4427FD1', to:'D3BD5E56',
+    sha:'fef793c9f71ec03e59ee210e8f48f1d5a0b051c60bd0845e545c08f48d8cc530',
+    xdeltaBytes:115660840
   },
   heartDefault:{
     url:heartURL+'.xdelta',title:'Heartfelt Gold · Default',bytes:39597405,output:207937504,
@@ -87,7 +93,20 @@ async function download(step, progress) {
   } finally { clearTimeout(id); }
   const hash=await sha256(bytes);
   if (hash!==step.sha) throw Error('La patch scaricata non corrisponde alla versione prevista. Aggiorna la pagina e riprova.');
-  return bytes;
+  return step.xdeltaBytes ? unpackXdelta(bytes,step.xdeltaBytes) : bytes;
+}
+
+// Solo per lo ZIP verificato sopra. La prima voce è la patch, la seconda il LEGGIMI.
+async function unpackXdelta(bytes, size) {
+  const header=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  check(header.getUint32(0,true)===0x04034b50 && header.getUint16(8,true)===8);
+  const start=30+header.getUint16(26,true)+header.getUint16(28,true);
+  const end=start+header.getUint32(18,true);
+  check(header.getUint32(22,true)===size && end<=bytes.length);
+  const data=new Blob([bytes.subarray(start,end)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const patch=new Uint8Array(await new Response(data).arrayBuffer());
+  check(patch.length===size);
+  return patch;
 }
 
 // BPS1 per Quetzal e Platinum Reforged. Controlla tutti e tre i CRC.
@@ -158,6 +177,15 @@ function route(code,edition) {
   if (edition==='quetzal') {
     if (code==='1F1C08FB') return [steps.quetzal];
     throw Error('File incompatibile (CRC32 '+code+'). Serve Emerald in inglese USA/Europe, senza modifiche. Smeraldo italiano e Quetzal già installato non vanno bene.');
+  }
+  if (edition==='definitive' && code===steps.definitiveNero2.from) {
+    try {
+      new DecompressionStream('deflate-raw');
+      return [steps.definitiveNero2];
+    } catch {
+      // I browser senza deflate-raw possono ancora usare le due patch automatiche.
+      return [steps.original,steps.definitive];
+    }
   }
   const translation=edition==='definitive' ? steps.definitive : steps.standard;
   if (code===steps.original.from) return [steps.original,translation];
