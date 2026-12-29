@@ -50,10 +50,10 @@ const steps = {
     filename:'Platinum-Reforged-ITA-v0.8.1-beta.nds'
   },
   quetzal: {
-    url:'patch/Quetzal-ITA-7B22-J3-da-Emerald-USA.bps',output:32*MB,
-    filename:'Pokemon-Quetzal-ITA-7B22-J3.gba',
-    title:'Quetzal ITA 7B22-J3', bytes:15453177, from:'1F1C08FB', to:'AAC5398D',
-    sha:'2252c659005c57ded5ca8571c95cca6cae192f40d68ba7940242647badaa803e'
+    url:'patch/Quetzal-ITA-7B22-J4-da-Emerald-USA.bps',output:32*MB,
+    filename:'Pokemon-Quetzal-ITA-7B22-J4.gba',
+    title:'Quetzal ITA 7B22-J4', bytes:15454915, from:'1F1C08FB', to:'C98CF80F',
+    sha:'e593134d173bb1e14e065992e516640516b9ed5bd7566572b18c73ac0314445a'
   }
 };
 let sent='';
@@ -200,8 +200,9 @@ async function run({file,edition}) {
   if (!file.name.toLowerCase().endsWith(gba?'.gba':'.nds')) throw Error('Seleziona un file '+(gba?'.gba per Quetzal.':'.nds per Nintendo DS.'));
   if (gba && file.size===32*MB) {
     const code=hex(crc32(readLocal(file,0,file.size)));
-    if (code==='0380F7A0') throw Error('Hai Quetzal ITA 7B22-J2. Per passare alla J3, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
-    if (code==='C2FC53AA') throw Error('Hai Quetzal ITA 7B22-J1. Per passare alla J3, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
+    if (code==='AAC5398D') throw Error('Hai Quetzal ITA 7B22-J3. Per passare alla J4, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
+    if (code==='0380F7A0') throw Error('Hai Quetzal ITA 7B22-J2. Per passare alla J4, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
+    if (code==='C2FC53AA') throw Error('Hai Quetzal ITA 7B22-J1. Per passare alla J4, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
     if (['5658A592','992081BD'].includes(code)) throw Error('Hai Quetzal ITA 7B22. Per correggere il blocco a Johto, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
     if (code===steps.quetzal.to) throw Error('Hai già '+steps.quetzal.title+'. Apri direttamente questo file nel tuo emulatore GBA.');
   }
