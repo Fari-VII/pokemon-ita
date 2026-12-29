@@ -50,10 +50,10 @@ const steps = {
     filename:'Platinum-Reforged-ITA-v0.8.1-beta.nds'
   },
   quetzal: {
-    url:'patch/Quetzal-ITA-7B22-da-Emerald-USA.bps',output:32*MB,
-    filename:'Pokemon-Quetzal-ITA-7B22.gba',
-    title:'Quetzal ITA 7B22', bytes:15452371, from:'1F1C08FB', to:'5658A592',
-    sha:'7b932669cfbd84b96fe0d2d1b4fdb1f4ebd0ae7cdf345cdebeb374eee842c160'
+    url:'patch/Quetzal-ITA-7B22-J1-da-Emerald-USA.bps',output:32*MB,
+    filename:'Pokemon-Quetzal-ITA-7B22-J1.gba',
+    title:'Quetzal ITA 7B22-J1', bytes:15453143, from:'1F1C08FB', to:'C2FC53AA',
+    sha:'01f3672ca104f5e7c087ad78fc7bd2953545b795893740a72419a293c689272b'
   }
 };
 let sent='';
@@ -200,6 +200,7 @@ async function run({file,edition}) {
   if (!file.name.toLowerCase().endsWith(gba?'.gba':'.nds')) throw Error('Seleziona un file '+(gba?'.gba per Quetzal.':'.nds per Nintendo DS.'));
   if (gba && file.size===32*MB) {
     const code=hex(crc32(readLocal(file,0,file.size)));
+    if (['5658A592','992081BD'].includes(code)) throw Error('Hai Quetzal ITA 7B22. Per correggere il blocco a Johto, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
     if (code===steps.quetzal.to) throw Error('Hai già '+steps.quetzal.title+'. Apri direttamente questo file nel tuo emulatore GBA.');
   }
   if (heart) {
