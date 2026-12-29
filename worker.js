@@ -21,15 +21,15 @@ const steps = {
     sha:'32e186b13132e38440107c8b612e6a4f3773aa25e151a3b560dea1a91e550ebf'
   },
   definitive: {
-    url:'patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta?v=d3bd5e56',
-    title:'Definitive ITA', bytes:31460366, from:'EDD59D15', to:'D3BD5E56',
-    sha:'3b429f906c435827efba9f88b6d5e6cc640db2e6afb12eef793c886d38b16b36'
+    url:'patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta?v=611a576a',
+    title:'Definitive ITA', bytes:23165936, from:'EDD59D15', to:'611A576A',
+    sha:'22bc122a09ad4e39764896b0a68e509325d4b979faa1f7a2fdb5c49f02a6979e'
   },
   definitiveNero2: {
-    url:'patch/BB2-Nero-2-ENG-a-Definitive-ITA-1.1.0-D3BD5E56.zip',
-    title:'Definitive ITA', bytes:85984267, from:'D4427FD1', to:'D3BD5E56',
-    sha:'fef793c9f71ec03e59ee210e8f48f1d5a0b051c60bd0845e545c08f48d8cc530',
-    xdeltaBytes:115660840
+    url:'patch/BB2-Nero-2-ENG-a-Definitive-ITA-1.1.0-611A576A.zip',
+    title:'Definitive ITA', bytes:82955621, from:'D4427FD1', to:'611A576A',
+    sha:'51659d229ea9a9ab2c1ecf554991e53531cf7715a3dedd6eab949758c6896a82',
+    xdeltaBytes:94919037
   },
   heartDefault:{
     url:heartURL+'.xdelta',title:'Heartfelt Gold · Default',bytes:39597405,output:207937504,

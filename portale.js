@@ -92,7 +92,7 @@ function setupPicker(picker) {
     options.forEach(i=>i.disabled=true);
     try {
       if (!window.isSecureContext || !window.Worker || !window.crypto?.subtle) throw Error();
-      const worker=new Worker('worker.js?v=quetzal-j5-67483ce1');
+      const worker=new Worker('worker.js?v=bb2-611a576a');
       job=worker;
       worker.onerror=()=>{if (job===worker) finish(false,'Elaborazione interrotta. Libera memoria o usa un browser aggiornato su PC.');};
       worker.onmessage=({data})=>{
@@ -121,7 +121,7 @@ function setupPicker(picker) {
       return;
     }
     parent.querySelector('.edition-note').textContent=edition()==='definitive' ?
-      'La mod di FariVII con incontri visibili sulla mappa e sfondi 3D.' :
+      'La mod di FariVII con incontri visibili sulla mappa e sfondi 3D. Aggiornata il 29 dicembre 2026 · CRC32 finale 611A576A.' :
       'La versione originale di Boundless Black 2 v1.1.0 tradotta in italiano.';
   });
   get('.choose').addEventListener('click',()=>input.click());
