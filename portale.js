@@ -92,7 +92,7 @@ function setupPicker(picker) {
     options.forEach(i=>i.disabled=true);
     try {
       if (!window.isSecureContext || !window.Worker || !window.crypto?.subtle) throw Error();
-      const worker=new Worker('worker.js?v=bb2-611a576a');
+      const worker=new Worker('worker.js?v=platinum-082-88bd7351');
       job=worker;
       worker.onerror=()=>{if (job===worker) finish(false,'Elaborazione interrotta. Libera memoria o usa un browser aggiornato su PC.');};
       worker.onmessage=({data})=>{
