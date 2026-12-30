@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/ball.svg" type="image/svg+xml">
   <link rel="preload" href="assets/jersey10.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="stile.css?v=loghi6b">
+  <link rel="stylesheet" href="stile.css?v=sinjoh050">
   <script src="tema.js?v=1"></script>
   <script src="portale.js?v=platinum-082-88bd7351" defer></script>
 </head>
@@ -335,26 +335,30 @@
     <div class="panelhead">
       <img class="sinjoh-icon" src="assets/sinjoh-icon.png" width="42" height="42" alt="">
       <h2 id="tit-sinjoh">Pokémon Sinjoh Chronicles</h2>
-      <span class="badge">Beta 0.3.3</span>
+      <span class="badge">Windows · Beta 0.5.0</span>
       <button class="copy" aria-label="Copia il link di Pokémon Sinjoh Chronicles"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
     </div>
     <div class="split">
       <div class="action">
-        <p class="intro">Il fangame include già l’italiano. Scegli il tuo dispositivo e scarica il gioco senza applicare patch.</p>
+        <p class="intro">L’italiano è già incluso. Scegli il tuo dispositivo e scarica il gioco senza applicare patch.</p>
+        <aside class="sinjoh-saves" id="sinjoh-salvataggi">
+          <strong>Su Windows la 0.5.0 richiede una nuova partita.</strong>
+          I salvataggi della 0.3.3 restano sul PC, ma la 0.5.0 non li apre. Per continuare la tua partita, conserva la 0.3.3 e fai una copia dei salvataggi.
+        </aside>
         <div class="downloads">
-          <a class="button windows" href="https://github.com/Fari-VII/pokemon-ita/releases/download/sinjoh-beta-0.3.3/PokemonSinjohChronicles-beta-0.3.3.zip">
+          <a class="button windows" aria-describedby="sinjoh-salvataggi" href="https://github.com/Fari-VII/pokemon-ita/releases/download/sinjoh-beta-0.5.0/PokemonSinjohChronicles-beta-0.5.0.zip">
             <svg class="icon" aria-hidden="true"><use href="#windows"/></svg>
-            <span>Scarica per Windows<small>ZIP · 819 MB · 64 bit</small></span>
+            <span>Scarica per Windows<small>Beta 0.5.0 · ZIP · 1,32 GB</small></span>
             <svg class="icon" aria-hidden="true"><use href="#dl"/></svg>
           </a>
           <a class="button macos" href="https://github.com/Fari-VII/pokemon-ita/releases/download/sinjoh-beta-0.3.3/PokemonSinjohChronicles-beta-0.3.3-macos.zip">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M16.97 1.04c.1 1.24-.45 2.71-1.3 3.64-.84.95-2.15 1.65-3.49 1.54-.1-1.22.46-2.52 1.29-3.45.84-.95 2.34-1.64 3.5-1.73ZM20.9 8.3c-.59.37-2.86 1.72-2.84 4.52.03 3.42 3 4.58 3.16 4.63-.03.09-.47 1.64-1.56 3.23-1.02 1.41-2.02 2.8-3.62 2.83-1.55.05-2.06-.94-3.9-.94-1.87 0-2.45.91-3.96.98-1.53.05-2.71-1.51-3.74-2.94-2.05-2.98-3.6-8.38-1.53-11.78a5.78 5.78 0 0 1 4.9-2.95c1.52-.03 3 1.02 3.9 1.02.93 0 2.66-1.26 4.5-1.07.77.03 2.92.31 4.69 2.47Z"/></svg>
-            <span>Scarica per Mac<small>ZIP · 783 MB · Universale</small></span>
+            <span>Scarica per Mac<small>Beta 0.3.3 · ZIP · 783 MB</small></span>
             <svg class="icon" aria-hidden="true"><use href="#dl"/></svg>
           </a>
           <a class="button android" href="https://github.com/Fari-VII/pokemon-ita/releases/download/sinjoh-beta-0.3.3/PokemonSinjohChronicles-beta-0.3.3-android.apk">
             <svg class="icon" aria-hidden="true"><use href="#android"/></svg>
-            <span>Scarica per Android<small>APK · 859 MB · ARM64</small></span>
+            <span>Scarica per Android<small>Beta 0.3.3 · APK · 859 MB</small></span>
             <svg class="icon" aria-hidden="true"><use href="#dl"/></svg>
           </a>
         </div>
@@ -380,13 +384,18 @@
         <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida al primo avvio</h3>
         <ol class="steps">
           <li><b>Installa il gioco</b>
-            <p><strong>Windows</strong> · Estrai tutto lo ZIP e apri <strong>PokemonSinjoh<wbr>Chronicles.exe</strong>. Lascia il file .pck nella stessa cartella.</p>
+            <p><strong>Windows</strong> · Estrai tutto lo ZIP in una <strong>nuova cartella</strong> e apri <strong>PokemonSinjoh<wbr>Chronicles.exe</strong>. Lascia il file .pck e la cartella <strong>epic</strong> accanto al programma.</p>
             <p><strong>Mac</strong> · Estrai lo ZIP, trascina <strong>Sinjoh Chronicles.app</strong> in Applicazioni e aprila.</p>
             <p><strong>Android</strong> · Apri il file APK dalla cartella Download e segui le istruzioni sullo schermo.</p>
           </li>
           <li><b>Seleziona i due file .nds</b><p>Estrai i file dagli archivi. Al primo avvio scegli <strong>Pokémon Platino</strong> e uno tra <strong>Pokémon HeartGold</strong> e <strong>Pokémon SoulSilver</strong>. Se hai già i due giochi, puoi usarli in qualsiasi lingua.</p></li>
           <li><b>Gioca in italiano</b><p>Se il gioco si apre in un’altra lingua, vai in <strong>Impostazioni → Lingua</strong> e scegli <strong>Italiano</strong>.</p></li>
         </ol>
+        <details><summary>Dove trovo i salvataggi su Windows?</summary>
+          <p>Chiudi il gioco, premi <strong>Windows + R</strong>, incolla questo percorso e premi <strong>Invio</strong>.</p>
+          <p><code>%APPDATA%\Godot\app_userdata\Pokemon Platine HD-2D (demo)</code></p>
+          <p>Fai una copia della cartella. Le vecchie partite appaiono in grigio nella 0.5.0. Se vuoi conservarle, evita il pulsante <strong>Elimina</strong>.</p>
+        </details>
         <details><summary>Quali dispositivi sono compatibili?</summary>
           <p>Su Windows servono Windows 10 o 11 a 64 bit e una scheda grafica compatibile con DirectX 12. Il pacchetto Mac include le versioni per Apple Silicon e Intel. L’APK richiede Android 7.0 o successivo e un processore ARM a 64 bit.</p>
         </details>

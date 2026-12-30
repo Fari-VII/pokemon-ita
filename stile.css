@@ -248,6 +248,9 @@ footer a{white-space:nowrap}
 [data-theme="dark"] .sinjoh .art{background:#161c42 url(assets/sinjoh-notte.webp) center/cover}
 .sinjoh .sinjoh-logo{background-image:url(assets/sinjoh-logo.webp);transform:translateY(2%);filter:drop-shadow(0 2px 2px #08173480)}
 .sinjoh-icon{flex:none}
+.sinjoh-saves{margin:0 0 18px;padding:12px 15px;border-left:4px solid #eda72a;border-radius:6px;background:var(--warning);color:var(--ink);font-size:15px;line-height:1.45}
+.sinjoh-saves strong{display:block;margin-bottom:3px}
+.sinjoh .guide code{font-size:14px;overflow-wrap:anywhere;user-select:all}
 .sinjoh .macos{background:#303c55}
 .sinjoh .macos:hover{background:#172338}
 [data-theme="dark"] .sinjoh .macos{background:#405273}
