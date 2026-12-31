@@ -49,6 +49,12 @@ const steps = {
     sha:'c0fa6baa896121e9915bac41c0d6afddd93c9b568d42742883da8efff225548b',
     filename:'Platinum-Reforged-ITA-v0.8.2-beta.nds'
   },
+  wishes: {
+    url:'patch/Wishes-of-Tomorrow-ITA-0.9-da-Emerald-USA.bps',output:32*MB,
+    filename:'Pokemon-Wishes-of-Tomorrow-ITA-Beta-0.9.gba',
+    title:'Wishes of Tomorrow ITA beta 0.9',bytes:20165487,from:'1F1C08FB',to:'1838FA94',
+    sha:'4d092238f6b6c89299855d54d888eb2e35bda0afc52653c714224bdc6fd46949'
+  },
   quetzal: {
     url:'patch/Quetzal-ITA-7B22-J5-da-Emerald-USA.bps',output:32*MB,
     filename:'Pokemon-Quetzal-ITA-7B22-J5.gba',
@@ -109,7 +115,7 @@ async function unpackXdelta(bytes, size) {
   return patch;
 }
 
-// BPS1 per Quetzal e Platinum Reforged. Controlla tutti e tre i CRC.
+// BPS1 per GBA e Platinum Reforged. Controlla tutti e tre i CRC.
 function bps(source,patch,progress,targetSize) {
   const input=readLocal(source,0,source.size);
   const end=patch.length-12, view=new DataView(patch.buffer,patch.byteOffset);
@@ -174,6 +180,10 @@ function route(code,edition) {
     if (code==='66702C35'||code==='B5CCF118'||code==='F13A22E4') throw Error('Hai Reforged in inglese. La patch include già Reforged. Scegli Platinum USA 1.1 (Rev. 1) senza modifiche.');
     throw Error('File incompatibile (CRC32 '+code+'). Serve Platinum USA Rev. 1 senza modifiche, in inglese. Platino in italiano e Reforged già installato non sono compatibili.');
   }
+  if (edition==='wishes') {
+    if (code===steps.wishes.from) return [steps.wishes];
+    throw Error('File incompatibile (CRC32 '+code+'). Per Wishes of Tomorrow serve Pokémon Emerald USA/Europa in inglese. Smeraldo italiano non è compatibile.');
+  }
   if (edition==='quetzal') {
     if (code==='1F1C08FB') return [steps.quetzal];
     throw Error('File incompatibile (CRC32 '+code+'). Serve Emerald in inglese USA/Europe, senza modifiche. Smeraldo italiano e Quetzal già installato non vanno bene.');
@@ -193,13 +203,19 @@ function route(code,edition) {
   throw Error('File di partenza incompatibile. Scegli Nero 2 in inglese oppure Boundless 1.1.0 in inglese.');
 }
 async function run({file,edition}) {
-  const gba=edition==='quetzal';
+  const wishes=edition==='wishes';
+  const gba=edition==='quetzal'||wishes;
   const heart=edition==='heartDefault'||edition==='heartZoom';
   const platinum=edition==='platinum';
   if (/\.(zip|rar|7z)$/i.test(file.name)) throw Error('Estrai prima l’archivio. Poi scegli il file '+(gba?'.gba':'.nds')+' che trovi al suo interno.');
-  if (!file.name.toLowerCase().endsWith(gba?'.gba':'.nds')) throw Error('Seleziona un file '+(gba?'.gba per Quetzal.':'.nds per Nintendo DS.'));
+  if (!file.name.toLowerCase().endsWith(gba?'.gba':'.nds')) throw Error('Seleziona un file '+(gba?'.gba per Game Boy Advance.':'.nds per Nintendo DS.'));
   if (gba && file.size===32*MB) {
     const code=hex(crc32(readLocal(file,0,file.size)));
+    if (wishes) {
+      if (code===steps.wishes.to) throw Error('Hai già '+steps.wishes.title+'. Apri questo file nel tuo emulatore GBA.');
+      if (['1639BF46','B7162C06'].includes(code)) throw Error('Hai Wishes of Tomorrow ITA beta 0.8. Conserva una copia del salvataggio e riparti da Emerald in inglese per creare la 0.9.');
+      throw Error('Questo file da 32 MiB non è la base originale. La patch include già Wishes of Tomorrow. Scegli Emerald USA/Europa in inglese da 16 MiB.');
+    }
     if (code==='C98CF80F') throw Error('Hai Quetzal ITA 7B22-J4. Per passare alla J5, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
     if (code==='AAC5398D') throw Error('Hai Quetzal ITA 7B22-J3. Per passare alla J5, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
     if (code==='0380F7A0') throw Error('Hai Quetzal ITA 7B22-J2. Per passare alla J5, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
@@ -211,7 +227,7 @@ async function run({file,edition}) {
     if (![128*MB,207937504,221700636].includes(file.size)) throw Error('Usa HeartGold USA da 128 MiB o Heartfelt Gold 1.0.15 in inglese. Estrai prima il file .nds completo.');
   } else if (platinum) {
     if (![128*MB,256*MB].includes(file.size)) throw Error('Serve Pokémon Platinum Version USA Rev. 1. Seleziona un file .nds da 128 MiB.');
-  } else if (file.size!==(gba?16:512)*MB) throw Error(gba?'Serve Emerald in inglese da 16 MiB. Se hai già Quetzal, riparti da Emerald senza modifiche.':'Serve un file .nds da 512 MiB. Usa la copia completa, senza riduzione delle dimensioni (trim).');
+  } else if (file.size!==(gba?16:512)*MB) throw Error(gba?'Serve Emerald in inglese da 16 MiB, senza modifiche. Estrai il file .gba completo.':'Serve un file .nds da 512 MiB. Usa la copia completa, senza riduzione delle dimensioni (trim).');
   let crc=0;
   for (let at=0; at<file.size; at+=8*MB) {
     crc=crc32(readLocal(file,at,at+8*MB),crc);
