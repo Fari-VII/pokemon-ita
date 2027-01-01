@@ -273,10 +273,10 @@ footer a{white-space:nowrap}
 .kanto5g .base-choice{color:var(--on-tint);margin-top:12px}
 .sinjoh .guide .steps p+p{margin-top:7px}
 .sinjoh .guide strong{overflow-wrap:anywhere}
-/* Kanto 5G. Il ritaglio esclude il bordo di Discord dal PNG originale. */
-.kanto5g .art{background:#142c4c url(assets/kanto-home.png) center top/auto 135% no-repeat}
-.kanto5g .art .game-logo{inset:27px 0 7%;margin:auto;height:min(72px,calc(93% - 27px));aspect-ratio:1;background:url(assets/k5-discord.png) 27% 45%/124.56% auto no-repeat;border-radius:26%;box-shadow:0 0 0 1px #98dcff50,0 3px 8px #0005}
-.k5-icon{object-fit:cover;object-position:28% center;clip-path:inset(3% round 26%);flex:none}
+/* La copertina K5 riempie la scheda. Su desktop lascia spazio in alto per Web e app. */
+.kanto5g .art{background:#010312}
+.kanto5g .art .game-logo{inset:0;background:url(assets/k5-hd.webp) 56% 0%/auto 118% no-repeat;filter:none}
+.k5-icon{object-fit:cover;object-position:54% center;border-radius:6px;flex:none}
 .kanto5g .intro a{white-space:nowrap}
 .k5-downloads{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:21px}
 .k5-downloads .button{padding:12px 14px;gap:11px;font-size:17px}
@@ -337,14 +337,14 @@ footer a{white-space:nowrap}
   .game .art{aspect-ratio:1.75}
 }
 @media(max-width:760px){
-  .kanto5g .art .game-logo{inset:0;height:min(68px,86%)}
+  .kanto5g .art .game-logo{background-size:auto 144%;background-position:66% 50%}
 }
 @media(max-width:599px){
   .games{grid-template-columns:repeat(6,minmax(0,1fr))}
   .game{grid-column:span 2}
   .game.wishes,.game.kanto5g{grid-column:span 3}
   .game.wishes .art,.game.kanto5g .art{aspect-ratio:2.5}
-  .kanto5g .art{background-size:100% auto}
+  .kanto5g .art .game-logo{background-size:auto 151%;background-position-x:40%}
 }
 @media(max-width:900px){
   .wishes .panelhead{display:grid;grid-template-columns:1fr auto;gap:5px 8px}
