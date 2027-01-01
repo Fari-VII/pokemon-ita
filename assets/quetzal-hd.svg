@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2511" height="900" viewBox="0 0 837 300" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pokémon Quetzal</title>
+  <defs>
+    <linearGradient id="viola" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="66" y2="207">
+      <stop stop-color="#ab56e0"/><stop offset=".24" stop-color="#8935c0"/><stop offset=".61" stop-color="#61208d"/><stop offset=".97" stop-color="#481074"/>
+    </linearGradient>
+    <linearGradient id="bordo" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="41" y2="218">
+      <stop stop-color="#ff69c5"/><stop offset=".35" stop-color="#ff198f"/><stop offset=".76" stop-color="#ff0082"/><stop offset="1" stop-color="#db0067"/>
+    </linearGradient>
+    <linearGradient id="rosa" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="199" y2="245">
+      <stop stop-color="#ff93cf"/><stop offset=".21" stop-color="#ff4eac"/><stop offset=".53" stop-color="#ff1987"/><stop offset="1" stop-color="#d6005e"/>
+    </linearGradient>
+    <path id="p" fill-rule="evenodd" d="M139 108 Q178 86 205 87 C262 85 277 129 228 162 L238 204 208 212 167 129 158 135 Z M206 115 217 149 C244 126 227 107 206 115Z"/>
+    <path id="k" d="M305 94 Q323 86 339 84 L341 109 362 83 389 102 358 131 Q388 145 418 151 L418 182 Q382 168 346 150 L345 186 315 193 316 115 309 116 Z"/>
+    <path id="e" fill-rule="evenodd" d="M438 136 456 125 472 144 Q451 159 421 156 C373 152 378 114 408 98 Q441 81 463 106 Z M414 134 439 109 C424 103 401 121 414 134Z M405 83 439 52 453 67 411 91 Z"/>
+    <path id="m" d="M478 89 504 87 515 114 524 85 548 83 561 188 536 185 528 139 517 167 498 138 496 170 467 166 Z"/>
+    <path id="n" d="M603 93 632 99 645 151 657 110 686 115 649 211 625 202 606 154 598 194 577 190 579 159 Z"/>
+    <path id="o" fill-rule="evenodd" d="M244 166 C244 142 267 126 290 127 C314 128 326 145 317 164 C311 178 293 190 272 189 C254 188 244 181 244 166Z M295 149 Q290 156 283 152 Q277 148 280 140 C263 145 267 165 282 163 Q295 162 295 149Z"/>
+    <g id="nome">
+      <use href="#p"/><use href="#k"/><use href="#e"/><use href="#m"/><use href="#n"/>
+      <use href="#o"/><use href="#o" transform="translate(290 -5)"/>
+    </g>
+    <g id="gioco" fill-rule="evenodd">
+      <path d="M273 223 Q273 199 297 199 Q321 199 321 223 Q321 231 317 236 L324 243 314 251 306 244 Q301 247 296 247 Q273 247 273 223Z M286 223 Q286 235 298 235 L293 230 300 223 307 228 Q311 210 297 210 Q286 210 286 223Z"/>
+      <path d="M326 201 H340 V229 Q340 235 347 235 Q354 235 354 229 V201 H368 V230 Q368 247 347 247 Q326 247 326 230 Z"/>
+      <path d="M375 201 H408 V212 H389 V218 H405 V228 H389 V234 H408 V245 H375 Z"/>
+      <path d="M414 201 H452 V213 H441 V245 H427 V213 H414Z"/>
+      <path d="M458 201 H496 V211 L476 234 H495 V245 H457 V235 L478 212 H458Z"/>
+      <path d="M499 245 514 201 H533 L547 245 H534 L532 238 H515 L513 245 Z M518 228 H529 L523 211Z"/>
+      <path d="M553 201 H567 V233 H585 V245 H553Z"/>
+    </g>
+  </defs>
+
+  <path fill="#15002a" d="M118 103 175 76 233 75 267 81 279 87 284 84 346 66 391 75 429 38 448 37 472 63 458 74 548 68 563 96 576 96 581 74 695 98 700 130 677 156 585 147 457 154 244 145 146 154 118 132Z"/>
+  <use href="#nome" y="-2" fill="#15002a" stroke="#15002a" stroke-width="30"/>
+  <use href="#nome" y="5" stroke="#1b052a" stroke-width="35" fill="#260531"/>
+  <use href="#nome" y="6" stroke="#9e004f" stroke-width="23" fill="#9e004f"/>
+  <use href="#nome" stroke="url(#bordo)" stroke-width="21" fill="url(#bordo)"/>
+  <g stroke="#3b093f" stroke-width="4" fill="url(#viola)">
+    <use href="#p"/><use href="#n"/><use href="#k"/><use href="#m"/>
+    <use href="#e" stroke="url(#bordo)" stroke-width="17" fill="url(#bordo)"/>
+    <use href="#e"/>
+    <use href="#o" stroke="url(#bordo)" stroke-width="17" fill="url(#bordo)"/>
+    <use href="#o"/>
+    <g transform="translate(290 -5)">
+      <use href="#o" stroke="url(#bordo)" stroke-width="17" fill="url(#bordo)"/>
+      <use href="#o"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#e4a0ff" stroke-width="3" opacity=".58">
+    <path d="M148 110 Q200 79 231 98 M313 96 334 90 M349 108 362 91 M397 120 Q419 88 449 103 M414 82 439 60 M484 95 501 93 M530 91 543 89 M609 101 627 105 M661 117 676 120"/>
+    <path d="M252 157 Q269 127 299 135 M542 152 Q559 122 589 130"/>
+  </g>
+  <g transform="translate(25 13) scale(.92 .94)">
+    <path d="M296 202H562V244H296Z" fill="#18041c"/>
+    <use href="#gioco" y="3" stroke="#16051e" stroke-width="18" fill="#16051e"/>
+    <use href="#gioco" stroke="#1a061c" stroke-width="14" fill="#18041c"/>
+    <use href="#gioco" y="3" stroke="#850043" stroke-width="1.5" fill="#850043"/>
+    <use href="#gioco" stroke="#ff3897" stroke-width=".7" fill="url(#rosa)"/>
+  </g>
+</svg>

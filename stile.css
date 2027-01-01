@@ -373,7 +373,8 @@ dialog{scroll-padding-top:62px}
 .boundless .logo{background-image:url(assets/boundless-logo.png);inset:10% 0 11%;background-position:53% center;filter:drop-shadow(0 2px 3px #01051988)}
 .view.quetzal{background:#15002a}
 .quetzal .world{background:linear-gradient(#15002a 30%,#051619 87%)}
-.quetzal .logo{background:#100020 url(assets/quetzal-title.png) 50% 3.45cqw/100% auto no-repeat;filter:brightness(1.32);mask-image:linear-gradient(180deg,#000 49%,#0009 68%,#0005 100%)}
+.quetzal .world::after{content:'';position:absolute;inset:0;background:#100020 url(assets/quetzal-title.png) 50% 3.45cqw/100% auto no-repeat;filter:brightness(1.32);mask-image:linear-gradient(180deg,#000 49%,#0009 68%,#0005 100%)}
+.quetzal .logo{background:url(assets/quetzal-hd.svg) center top/100% auto no-repeat}
 .view.heartfelt{background:radial-gradient(ellipse at 7% 76%,#347865 0%,transparent 48%),radial-gradient(ellipse at 88% 0%,#1e5b55 0%,transparent 55%),#052527}
 .heartfelt .world{background:url(assets/heartfelt-johto.svg) center/cover no-repeat,radial-gradient(ellipse at center,#001d22b3 15%,transparent 66%)}
 .heartfelt .world::before{content:'';position:absolute;inset:0 auto auto 0;width:.54cqw;aspect-ratio:1;border-radius:50%;color:#ffe49e;box-shadow:6cqw 14cqw,14cqw 7cqw #fff9,9cqw 20cqw #ffe1a3aa,24cqw 10cqw #fff6,42cqw 51cqw #fff6,92cqw 26cqw #fff4,94cqw 47cqw #fff9,79cqw 6cqw #fff8,86cqw 41cqw #ffffff68,67cqw 14cqw #fff8,95cqw 17cqw #fff4,82cqw 21cqw,9cqw 22cqw #fff4,87cqw 32cqw,22cqw 28cqw #fff8,53cqw 53cqw #fff7,71cqw 47cqw #fff6,97cqw 33cqw #fff5}
