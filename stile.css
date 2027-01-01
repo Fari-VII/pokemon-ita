@@ -82,7 +82,7 @@ header{background:var(--surface);border-bottom:3px solid var(--edge)}
 .hero i:before,.hero i:after{content:"";position:absolute;background:var(--ink);clip-path:polygon(40% 0,60% 0,60% 20%,80% 20%,80% 40%,100% 40%,100% 60%,80% 60%,80% 80%,60% 80%,60% 100%,40% 100%,40% 80%,20% 80%,20% 60%,0 60%,0 40%,20% 40%,20% 20%,40% 20%)}
 .hero i:before{width:25px;height:25px;background:#ffb413;top:2px;right:0}
 .hero i:after{width:12px;height:12px;background:#5285ef;bottom:0;left:1px}
-.games{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:17px}
+.games{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:17px}
 .game,.panel,.faq{background:var(--surface);border:3px solid var(--edge);box-shadow:0 5px 0 var(--shadow);border-radius:20px}
 .game{display:flex;flex-direction:column;position:relative;transition:transform .17s,box-shadow .17s}
 .art{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:16px 16px 0 0;aspect-ratio:1.55;border-bottom:3px solid var(--edge)}
@@ -270,33 +270,78 @@ footer a{white-space:nowrap}
 .sinjoh-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .sinjoh .guide .steps p+p{margin-top:7px}
 .sinjoh .guide strong{overflow-wrap:anywhere}
-@media(min-width:1100px){
-  .games{gap:14px}
-  .game .art{aspect-ratio:1.28}
-  .game .tag{font-size:10px;left:5px;top:5px}
+/* Kanto 5G. Il titolo e il paesaggio vengono dalla stessa schermata del gioco. */
+.kanto5g .art{background:#142c4c url(assets/kanto-home.png) center top/auto 135% no-repeat}
+.kanto5g .art .game-logo{inset:58% 10% auto;aspect-ratio:4;transform:translateY(-50%);background:4.85% 90.2%/310% auto no-repeat url(assets/kanto-home.png);filter:contrast(1.5);mix-blend-mode:screen}
+.k5-icon{border-radius:10px;flex:none}
+.kanto5g .intro a{white-space:nowrap}
+.k5-downloads{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:21px}
+.k5-downloads .button{padding:12px 14px;gap:11px;font-size:17px}
+.k5-downloads .icon:first-child{width:26px;height:26px}
+.k5-downloads .icon:last-child{width:19px;height:19px}
+.k5-downloads small{font-size:13px;font-weight:750}
+.k5-downloads .k5-web,.k5-downloads .k5-ios{grid-column:1/-1}
+.k5-downloads .button:not(.k5-web){background:var(--surface);color:var(--blue);border-color:var(--blue);box-shadow:0 3px 0 var(--blue)}
+.k5-downloads .button:not(.k5-web):hover{background:var(--link-hover)}
+.k5-downloads .button:not(.k5-web):active{box-shadow:none}
+.k5-downloads .button:not(.k5-web) small{color:var(--muted)}
+.k5-source{color:var(--muted);font-size:14px;padding-top:13px;border-top:1.5px solid var(--line)}
+.kanto5g .guide code{font-size:14px;user-select:all}
+.kanto5g .action details li{color:var(--copy)}
+.kanto5g .guide details:last-child:not([open]) summary{padding-bottom:10px}
+@media(min-width:761px) and (max-width:1079px){
+  .k5-downloads .button{gap:8px;padding:11px 9px}
+  .k5-downloads .button:not(.k5-web):not(.k5-ios) .icon:last-child{display:none}
+  .k5-downloads .icon:first-child{width:21px;height:21px}
+}
+@media(max-width:520px){
+  .k5-downloads{gap:12px}
+  .k5-downloads .button{padding:11px 10px;gap:8px;font-size:16px}
+  .k5-downloads small{font-size:12px}
+  .k5-downloads .button:not(.k5-web):not(.k5-ios) .icon:last-child{display:none}
+  .k5-downloads .icon:first-child{width:21px;height:21px}
+  .k5-icon{width:33px;height:33px;border-radius:8px}
+}
+@media(max-width:385px){
+  .k5-downloads .button{padding:10px 8px;gap:6px}
+  .k5-downloads .button:not(.k5-web):not(.k5-ios) .icon:first-child{display:none}
+  .k5-downloads .button:not(.k5-web):not(.k5-ios){justify-content:center;text-align:center}
+  .kanto5g .panelhead{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px}
+  .kanto5g .badge{grid-column:2;justify-self:start}
+  .k5-icon,.kanto5g .copy{grid-row:1/3}
+  .kanto5g .copy{grid-column:3}
+}
+@media(min-width:1200px){
+  .games{gap:12px}
+  .game .art{aspect-ratio:1.23}
+  .game .tag{font-size:10px;left:5px;top:5px;padding:2px 6px}
   .label{padding:11px 3px;justify-content:center;text-align:center}
-  .label .name{font-size:clamp(18px,1.58vw,20px);text-wrap:balance}
-  .game.wishes .label .name{font-size:clamp(16px,calc(2vw - 6px),20px)}
+  .label .name{font-size:clamp(17px,1.42vw,18px);text-wrap:balance}
+  .wishes .label .name{font-size:clamp(16px,1.33vw,17px)}
+  .label small{font-size:12px}
   .label i{display:none}
 }
-@media(min-width:600px) and (max-width:1099px){
-  .games{grid-template-columns:repeat(8,minmax(0,1fr))}
-  .game{grid-column:span 2}
-  .game:nth-child(5){grid-column:2/span 2}
+@media(min-width:600px) and (max-width:1199px){
+  .games{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(min-width:761px) and (max-width:1099px){
+@media(min-width:761px) and (max-width:1199px){
   .games{gap:16px}
   .game .art{aspect-ratio:1.48}
   .label{padding:9px 4px}
   .label .name{font-size:clamp(20px,2.4vw,24px)}
 }
+@media(min-width:981px) and (max-width:1199px){
+  .game .art{aspect-ratio:1.75}
+}
+@media(max-width:760px){
+  .kanto5g .art .game-logo{top:50%}
+}
 @media(max-width:599px){
-  .games{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .game.wishes{grid-column:1/-1;flex-direction:row;align-items:stretch}
-  .game.wishes .art{width:36%;aspect-ratio:1.75;border:0;border-right:2px solid var(--edge);border-radius:11px 0 0 11px}
-  .game.wishes .label{border-radius:0 11px 11px 0}
-  .game.wishes .name{font-size:clamp(20px,5.5vw,25px)}
-  .game.wishes .label small{display:block;font-size:12px}
+  .games{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .game{grid-column:span 2}
+  .game.wishes,.game.kanto5g{grid-column:span 3}
+  .game.wishes .art,.game.kanto5g .art{aspect-ratio:2.5}
+  .kanto5g .art{background-size:100% auto}
 }
 @media(max-width:900px){
   .wishes .panelhead{display:grid;grid-template-columns:1fr auto;gap:5px 8px}

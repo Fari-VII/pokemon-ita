@@ -15,12 +15,12 @@ function chooseGame(id,scroll=false) {
   }
 }
 function readHash() {
-  const id=location.hash.slice(1).replace(/^guida-/,'');
-  if (panels.some(p=>p.id===id)) {
-    chooseGame(id);
-    const target=document.getElementById(location.hash.slice(1));
-    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
-  }
+  const target=document.getElementById(location.hash.slice(1));
+  const panel=target?.closest('.panel');
+  if (!panel) return;
+  chooseGame(panel.id);
+  if (target.matches('details')) target.open=true;
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 chooseGame('boundless');
 readHash();
