@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f8ff">
+  <meta name="theme-color" content="#fcfdff">
   <meta name="description" content="Gioca a Pokémon Kanto 5G sul Web o scarica l’app. Trova le guide, i download e le patch italiane dei giochi Pokémon sul portale di FariVII.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'self' https://magickappy.github.io https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
   <title>Pokémon in italiano · FariVII</title>
@@ -13,81 +13,22 @@
   <meta property="og:title" content="Pokémon in italiano · FariVII">
   <meta property="og:description" content="Scegli il tuo gioco Pokémon in italiano. Applica la patch, scarica il gioco o avvia Kanto 5G nel browser.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://fari-vii.github.io/pokemon-ita/assets/anteprima.jpg?v=k5-hd">
+  <meta property="og:image" content="https://fari-vii.github.io/pokemon-ita/assets/anteprima.jpg?v=galleria1">
   <meta property="og:image:alt" content="FariVII · Pokémon in italiano. Boundless Black 2, Quetzal, Añil, Heartfelt Gold, Platinum Reforged, Sinjoh Chronicles, Wishes of Tomorrow e Kanto 5G.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/ball.svg" type="image/svg+xml">
   <link rel="preload" href="assets/jersey10.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="stile.css?v=k5-hd">
-  <script src="tema.js?v=1"></script>
-  <script src="portale.js?v=k5-100" defer></script>
+  <link rel="preload" href="fonts/MonaSans/MonaSansVF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stile.css?v=galleria1">
+  <script src="tema.js?v=galleria1"></script>
+  <script src="portale.js?v=galleria1" defer></script>
 </head>
-<body id="inizio">
-<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5.5zM8 12l3 3 5-6"/></symbol><symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01"/></symbol><symbol id="cart" viewBox="0 0 24 24"><path d="M5 2h12l3 3v17H4V2zM8 2v8h8V2M8 22v-7h8v7m-4-7v7"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol><symbol id="share" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4l10-1.4V11H1zm12-1.7L23 1v10H13zM1 13h10v8.4L1 20zm12 0h10v10l-10-1.4z"/></symbol><symbol id="android" viewBox="0 0 24 24"><path d="m6 7-2-4m14 4 2-4M2 17a10 10 0 0 1 20 0zM8 13h.1m7.9 0h.1"/></symbol><symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 5 5 11 .5 4-3 5-5 2l-2-3H9l-2 3c-2 3-5.5 2-5-2C3 10 4 5 7 5zm-.5 3v5M4 10.5h5m8-1.5h.2M15 12h.2"/></symbol></svg>
-<header><div class="wrap top">
-  <a class="brand" href="#inizio"><img src="assets/ball.svg" width="36" height="36" alt="">Fari<span>VII</span></a>
-  <nav aria-label="Navigazione">
-    <a href="#giochi"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg>Giochi</a>
-    <a class="guide-nav" href="#guida"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida</a>
-    <a href="#aiuto"><svg class="icon" aria-hidden="true"><use href="#help"/></svg>Aiuto</a>
-    <span class="lang"><i></i> ITA</span>
-    <button class="theme-switch" type="button" aria-label="Tema scuro" aria-pressed="false" hidden>
-      <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4" fill="currentColor"/>
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
-      </svg>
-      <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M10 3a9.3 9.3 0 1 0 11 11A8.3 8.3 0 0 1 10 3Z"/>
-        <path d="M17 3v5m-2.5-2.5h5" stroke-width="1.8"/>
-      </svg>
-    </button>
-  </nav>
-</div></header>
-<main class="wrap">
-  <div class="hero" id="giochi">
-    <h1><i></i>Pokémon in italiano<i></i></h1>
-    <p>Scegli un gioco per applicare la patch, scaricarlo o giocare sul Web.</p>
-  </div>
-  <nav class="games" aria-label="Scegli un gioco">
-    <a class="game boundless" href="#boundless" data-for="boundless" aria-controls="boundless">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Nintendo DS</span></span>
-      <span class="label"><span><span class="name">Boundless Black 2</span><small>Patch italiana</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game quetzal" href="#quetzal" data-for="quetzal" aria-controls="quetzal">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Game Boy Advance</span></span>
-      <span class="label"><span><span class="name">Pokémon Quetzal</span><small>Patch italiana</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game anil" href="#anil" data-for="anil" aria-controls="anil">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Windows / Android</span></span>
-      <span class="label"><span><span class="name">Pokémon Añil</span><small>Download diretto</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game heartfelt" href="#heartfelt" data-for="heartfelt" aria-controls="heartfelt">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Nintendo DS</span></span>
-      <span class="label"><span><span class="name">Heartfelt Gold</span><small>Patch italiana</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game platinum" href="#platinum" data-for="platinum" aria-controls="platinum">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Nintendo DS</span></span>
-      <span class="label"><span><span class="name">Platinum Reforged</span><small>Patch italiana</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game sinjoh" href="#sinjoh" data-for="sinjoh" aria-controls="sinjoh">
-      <span class="art" aria-hidden="true"><i class="sinjoh-logo"></i><span class="tag">Fangame</span></span>
-      <span class="label"><span><span class="name">Sinjoh Chronicles</span><small>Download diretto</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game wishes" href="#wishes" data-for="wishes" aria-controls="wishes">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Game Boy Advance</span></span>
-      <span class="label"><span><span class="name">Wishes of Tomorrow</span><small>Patch italiana</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-    <a class="game kanto5g" href="#kanto5g" data-for="kanto5g" aria-controls="kanto5g">
-      <span class="art" aria-hidden="true"><i class="game-logo"></i><span class="tag">Web e app</span></span>
-      <span class="label"><span><span class="name">Pokémon Kanto 5G</span><small>Gioca o scarica</small></span><i><svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></i></span>
-    </a>
-  </nav>
-  <noscript><p>Attiva JavaScript per applicare le patch nel browser. Puoi comunque usare i download e le guide manuali di ogni gioco.</p></noscript>
-  <section class="panel boundless" id="boundless" aria-labelledby="tit-boundless">
-    <div class="panelhead">
-      <h2 id="tit-boundless">Boundless Black 2</h2><span class="badge">v1.1.0</span>
-      <button class="copy" aria-label="Copia il link di Boundless Black 2"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+<body class="G" id="inizio"><svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5.5zM8 12l3 3 5-6"/></symbol><symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01"/></symbol><symbol id="cart" viewBox="0 0 24 24"><path d="M5 2h12l3 3v17H4V2zM8 2v8h8V2M8 22v-7h8v7m-4-7v7"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol><symbol id="share" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4l10-1.4V11H1zm12-1.7L23 1v10H13zM1 13h10v8.4L1 20zm12 0h10v10l-10-1.4z"/></symbol><symbol id="android" viewBox="0 0 24 24"><path d="m6 7-2-4m14 4 2-4M2 17a10 10 0 0 1 20 0zM8 13h.1m7.9 0h.1"/></symbol><symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 5 5 11 .5 4-3 5-5 2l-2-3H9l-2 3c-2 3-5.5 2-5-2C3 10 4 5 7 5zm-.5 3v5M4 10.5h5m8-1.5h.2M15 12h.2"/></symbol></svg>
+<div id="app">
+<main class="wrap" id="sheets">
+  <noscript><p>Attiva JavaScript per esplorare la galleria e applicare le patch nel browser. Puoi comunque usare i download e le guide manuali di ogni gioco.</p></noscript>
+  <section class="record" id="boundless" aria-labelledby="tit-boundless" data-version="v1.1.0">
+    <noscript><h1 id="tit-boundless">Boundless Black 2 · v1.1.0</h1></noscript>
     <div class="split">
       <div class="action">
   <fieldset><legend>Scegli l’edizione</legend>
@@ -141,11 +82,9 @@
       </div>
     </div>
   </section>
-  <section class="panel quetzal" id="quetzal" aria-labelledby="tit-quetzal">
-    <div class="panelhead">
-      <h2 id="tit-quetzal">Pokémon Quetzal</h2><span class="badge">7B22-J5</span>
-      <button class="copy" aria-label="Copia il link di Pokémon Quetzal"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="quetzal" aria-labelledby="tit-quetzal" data-version="7B22-J5">
+    <noscript><h1 id="tit-quetzal">Pokémon Quetzal · 7B22-J5</h1></noscript>
     <div class="split">
       <div class="action">
  <p class="intro">Usa <strong>Pokémon Emerald USA</strong> originale in inglese. La patch unica crea direttamente <strong>Quetzal in italiano</strong>.</p>
@@ -188,11 +127,9 @@
       </div>
     </div>
   </section>
-  <section class="panel anil" id="anil" aria-labelledby="tit-anil">
-    <div class="panelhead">
-      <h2 id="tit-anil">Pokémon Añil</h2><span class="badge">ITA</span>
-      <button class="copy" aria-label="Copia il link di Pokémon Añil"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="anil" aria-labelledby="tit-anil" data-version="ITA">
+    <noscript><h1 id="tit-anil">Pokémon Añil · ITA</h1></noscript>
     <div class="split">
       <div class="action">
  <p class="intro">Il gioco include già la traduzione in italiano. Scegli il tuo dispositivo e scarica il pacchetto completo.</p>
@@ -215,11 +152,9 @@
       </div>
     </div>
   </section>
-  <section class="panel heartfelt" id="heartfelt" aria-labelledby="tit-heartfelt">
-    <div class="panelhead">
-      <h2 id="tit-heartfelt">Heartfelt Gold</h2><span class="badge">v1.0.15</span>
-      <button class="copy" aria-label="Copia il link di Heartfelt Gold"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="heartfelt" aria-labelledby="tit-heartfelt" data-version="v1.0.15">
+    <noscript><h1 id="tit-heartfelt">Heartfelt Gold · v1.0.15</h1></noscript>
     <div class="split">
       <div class="action">
         <fieldset><legend>Inquadratura per chi parte da HeartGold USA</legend>
@@ -279,11 +214,9 @@
       </div>
     </div>
   </section>
-  <section class="panel platinum" id="platinum" aria-labelledby="tit-platinum">
-    <div class="panelhead">
-      <h2 id="tit-platinum">Platinum Reforged</h2><span class="badge">0.8.2 beta</span>
-      <button class="copy" aria-label="Copia il link di Platinum Reforged"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="platinum" aria-labelledby="tit-platinum" data-version="0.8.2 beta">
+    <noscript><h1 id="tit-platinum">Platinum Reforged · 0.8.2 beta</h1></noscript>
     <div class="split">
       <div class="action">
         <p class="intro">Parti da <strong>Pokémon Platinum USA, versione 1.1</strong> (Rev. 1) in inglese. Una sola patch include Platinum Reforged 0.8.2 beta e la traduzione italiana.</p>
@@ -339,13 +272,9 @@
       </div>
     </div>
   </section>
-  <section class="panel sinjoh" id="sinjoh" aria-labelledby="tit-sinjoh">
-    <div class="panelhead">
-      <img class="sinjoh-icon" src="assets/sinjoh-icon.png" width="42" height="42" alt="">
-      <h2 id="tit-sinjoh">Pokémon Sinjoh Chronicles</h2>
-      <span class="badge">Windows · Beta 0.5.0</span>
-      <button class="copy" aria-label="Copia il link di Pokémon Sinjoh Chronicles"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="sinjoh" aria-labelledby="tit-sinjoh" data-version="Windows · Beta 0.5.0">
+    <noscript><h1 id="tit-sinjoh">Pokémon Sinjoh Chronicles · Windows · Beta 0.5.0</h1></noscript>
     <div class="split">
       <div class="action">
         <p class="intro">L’italiano è già incluso. Scegli il tuo dispositivo e scarica il gioco senza applicare patch.</p>
@@ -410,11 +339,9 @@
       </div>
     </div>
   </section>
-  <section class="panel wishes" id="wishes" aria-labelledby="tit-wishes">
-    <div class="panelhead">
-      <h2 id="tit-wishes">Pokémon Wishes of Tomorrow</h2><span class="badge">1.3.1 · ITA beta 0.9</span>
-      <button class="copy" aria-label="Copia il link di Pokémon Wishes of Tomorrow"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="wishes" aria-labelledby="tit-wishes" data-version="1.3.1 · ITA beta 0.9">
+    <noscript><h1 id="tit-wishes">Pokémon Wishes of Tomorrow · 1.3.1 · ITA beta 0.9</h1></noscript>
     <div class="split">
       <div class="action">
  <p class="intro">Parti da <strong>Pokémon Smeraldo in inglese</strong> (Emerald USA/Europa). Una sola patch include <strong>Wishes of Tomorrow 1.3.1</strong> e la traduzione italiana beta 0.9.</p>
@@ -462,12 +389,9 @@
       </div>
     </div>
   </section>
-  <section class="panel kanto5g" id="kanto5g" aria-labelledby="tit-kanto5g">
-    <div class="panelhead">
-      <img class="k5-icon" src="assets/k5-hd.webp" width="42" height="42" alt="">
-      <h2 id="tit-kanto5g">Pokémon Kanto 5G</h2><span class="badge">v1.0.0</span>
-      <button class="copy" aria-label="Copia il link di Pokémon Kanto 5G"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copia link</span></button>
-    </div>
+
+  <section class="record" id="kanto5g" aria-labelledby="tit-kanto5g" data-version="v1.0.0">
+    <noscript><h1 id="tit-kanto5g">Pokémon Kanto 5G · v1.0.0</h1></noscript>
     <div class="split">
       <div class="action">
         <p class="intro">Kanto 5G include la <strong>traduzione italiana</strong>. Per iniziare ti servono <a href="#guida-kanto5g">tre file .nds</a>, anche se giochi dal browser.</p>
@@ -577,8 +501,9 @@
       </div>
     </div>
   </section>
-  <section class="faq" id="aiuto">
-    <h2>Domande frequenti</h2>
+</main>
+</div>
+<template id="faq-content">
     <details><summary>Dove trovo i giochi di partenza?</summary>
       <p>Per ogni patch serve il gioco di partenza in inglese. Il pulsante <b>Scarica il gioco base</b> apre la pagina del gioco su Vimm’s Lair in una nuova scheda. Estrai il file <strong>.gba</strong> o <strong>.nds</strong> dall’archivio e torna qui per applicare la patch.</p>
       <ul>
@@ -611,9 +536,63 @@
       <p>Pokémon Sinjoh Chronicles (Cronache di Sinjoh) è un fangame gratuito di Estelle V. I crediti completi sono nel gioco.</p>
       <p><a target="_blank" rel="noopener noreferrer" href="https://flatfootlabs.com/">Pokémon Wishes of Tomorrow<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di Flatfoot Games. Traduzione italiana beta 0.9 di FariVII e della sua Community per la versione 1.3.1. <a href="assets/wishes-1920x1080.webp" download>Scarica il logo in Full HD</a>.</p>
       <p><a href="https://k5-wiki.pages.dev/download/" target="_blank" rel="noopener noreferrer">Pokémon Kanto 5G<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Traduzione italiana di FariVII e della community. Marchio K5 del progetto, riprodotto in alta definizione per il portale.</p>
-      <p>Caratteri <a href="assets/OFL-jersey10.txt">Jersey 10</a> e <a href="assets/OFL-nunito.txt">Nunito</a> distribuiti con licenza SIL Open Font License.</p>
+      <p>Caratteri <a href="assets/OFL-jersey10.txt">Jersey 10</a>, <a href="fonts/MonaSans/OFL.txt">Mona Sans</a> e <a href="fonts/DepartureMono/OFL.txt">Departure Mono</a> distribuiti con licenza SIL Open Font License.</p>
+      <p>Pokémon e i marchi appartengono ai rispettivi titolari.</p>
     </details>
-  </section>
-</main>
-<footer><div class="wrap"><span>© FariVII · Pokémon e i marchi appartengono ai rispettivi titolari.</span><a href="#inizio">Torna su ↑</a></div></footer>
-</body></html>
+</template>
+<dialog aria-labelledby="titolo" id="scheda"></dialog>
+<template id="percorso">
+<svg aria-hidden="true" focusable="false" class="village" viewBox="0 0 360 56" fill="none" shape-rendering="crispEdges">
+<defs>
+ <g id="cumulus" fill="var(--mist)"><path d="M0 5h4V3h5V1h3V0h6v1h3v3h5v1h3v1H0zM31 5h3v1h-3z"/></g>
+ <g id="lamp"><path fill="var(--far)" d="M0 2h2V0h1v2h2v1H3v2H2V3H0z"/></g>
+ <g id="tuft" fill="var(--reed)"><path d="M0 3h2v1h1V2h2v3H1V4H0zM7 5V3h1V2h1v2H8v1z"/></g>
+ <g id="cedar">
+  <path fill="var(--bark)" d="M9 29H7V0h2zM7 28H6v1H5v1h6v-1h-1v-1z"/>
+  <path fill="var(--tree)" d="M7 0h2v3h1v3h2v3h1v1h-2v2h2v2h1v2h1v1h-3v2h2v2h1v2h1v2h-4v1H9v1H6v-1H3v-1H0v-2h1v-2h2v-2h1v-2H1v-1h1v-2h1v-2h2v-2H3V9h1V6h2V3h1z"/>
+  <path fill="var(--pine)" d="M8 3h2v3h2v3h1v1H9v1H6v-1h2V8h1V6H8zM9 13h2v-1h2v2h1v2h1v1H9v1H4v-1h3v-2h2zM10 19h2v1h2v1h1v2h1v2h-4v1H9v1H6v-1H3v-1H0v-1h6v-1h2v-1h2z"/>
+  <path fill="var(--sprig)" d="M5 7h1v1H5zM4 13h2v1H4zM3 21h2v1H3zm2-1h1v1H5z"/>
+ </g>
+ <g id="bush">
+  <path fill="var(--tree)" d="M0 8V5h2V2h2V1h4V0h4v1h2v2h3v2h2v3z"/>
+  <path fill="var(--pine)" d="M4 8V7h4V5h2V4h3V3h4v2h2v3z"/><path fill="var(--sprig)" d="M3 4h3V3h2v1H6v1H3z"/>
+ </g>
+ <g id="win"><path fill="var(--wall)" d="M0 0h10v9H0z"/><path fill="var(--glass)" d="M1 1h8v6H1z"/><path fill="var(--shade)" d="M1 6h8v1H1zM4 1h1v5H4z"/></g>
+</defs>
+<g class="day-cloud">
+ <use href="#cumulus" x="48" y="12"/><use href="#cumulus" x="222" y="6"/><use href="#cumulus" x="281" y="19"/>
+</g>
+<g class="night-sky">
+ <use href="#lamp" x="67" y="16"/><use href="#lamp" x="129" y="9"/><use href="#lamp" x="275" y="13"/>
+ <path fill="var(--star)" d="M99 19h1v1h-1zm146-8h1v1h-1zM45 25h1v1h-1zm123-20h1v1h-1zm54 13h1v1h-1zm37 5h1v1h-1zm41-1h1v1h-1z"/>
+</g>
+<path fill="var(--mist)" d="M16 50v-2h6v-1h8v-2h7v-2h4v-2h5v-2h7v-2h9v-2h10v2h6v1h8v-2h5v-3h4v-2h4v-3h5v-3h6v-2h9v2h4v3h5v3h7v3h9v2h4v-4h5v-4h5v-3h4v-2h5v-2h11v3h15v3h8v4h8v2h5v-2h6v-2h5v-3h4v-2h5v-3h5v-2h11v2h5v2h4v2h5v2h4v3h5v2h6v3h5v2h8v1h8v-2h12v2h7v2h5v2h6v2h7v2h7v2h5v2z"/>
+<path fill="var(--far)" d="M40 50v-2h10v-2h9v-2h5v-1h7v-3h6v-2h7v-1h7v-1h9v2h12v2h7v-2h7v-2h7v-2h7v-2h8v-1h12v-2h13v3h7v1h15v4h9v-2h10v-1h15v2h7v3h8v1h5v-1h7v-2h9v-1h8v-1h7v2h5v2h5v2h5v1h6v2h8v1h6v2h9v1h6v2z"/>
+<g opacity=".63"><use href="#cedar" transform="translate(95 28) scale(.75)"/><use href="#cedar" transform="translate(108 32) scale(.6)"/>
+<use href="#cedar" transform="translate(262 28) scale(.75)"/><use href="#cedar" transform="translate(246 31) scale(.65)"/>
+<use href="#cedar" transform="translate(240 27) scale(.8)"/><use href="#cedar" transform="translate(64 35) scale(.5)"/><use href="#cedar" transform="translate(296 35) scale(.5)"/></g>
+<use href="#cedar" x="120" y="20"/><use href="#cedar" transform="translate(135 13) scale(1.25)"/><use href="#cedar" x="206" y="20"/><use href="#cedar" transform="translate(221 25) scale(.85)"/>
+<path fill="var(--reed)" d="M11 49h337v1H11zM0 49h8v1H0zm352 0h4v1h-4z"/>
+<use href="#tuft" x="35" y="44"/><use href="#tuft" x="72" y="44"/><use href="#tuft" x="108" y="44"/><use href="#tuft" x="274" y="44"/><use href="#tuft" x="312" y="44"/>
+<g transform="translate(152 13)">
+ <path fill="var(--rim)" d="M3 15h50v22H3z"/><path fill="var(--building)" d="M5 17h46v17H5z"/><path fill="var(--shade)" d="M5 19h46v2H5zM5 33h46v2H5z"/>
+ <use href="#win" x="8" y="23"/><use href="#win" x="38" y="23"/>
+ <path fill="var(--rim)" d="M20 21h16v16H20z"/><path fill="var(--wall)" d="M22 22h12v13H22z"/><path fill="var(--lit)" d="M23 23h4v11h-4zm6 0h4v11h-4z"/>
+ <path fill="var(--rim)" d="M8 2h40v2h3v2h2v3h2v5h1v5h-2v1H2v-1H0v-5h1V9h2V6h2V4h3z"/>
+ <path fill="var(--roof)" d="M9 4h38v2h3v2h2v3h1v5H3v-5h1V8h2V6h3z"/>
+ <path fill="var(--coral)" d="M9 4h38v2H9zM6 6h3v2H6zM4 8h2v3H4zM3 11h1v2H3z"/>
+ <path fill="var(--tile)" d="M14 7h1v4h-1zm-1 4h1v2h-1zm27-4h1v4h-1zm1 4h1v2h-1zM51 9h1v2h1v3H3v-1h47v-2h1z"/>
+ <path fill="var(--building)" d="M2 15h52v2H2zM4 17h48v1H4z"/>
+ <path fill="var(--rim)" d="M24 0h8v1h2v2h2v2h1v7h-1v2h-2v2h-2v1h-8v-1h-2v-2h-2v-2h-1V5h1V3h2V1h2z"/>
+ <path fill="var(--roof)" d="M24 2h8v1h2v2h1v3H21V5h1V3h2z"/>
+ <path fill="var(--building)" d="M21 10h14v2h-1v1h-2v2h-8v-2h-2v-1h-1zM23 5h2V4h2v1h-2v1h-2z"/>
+ <path fill="var(--rim)" d="M26 5h4v1h1v5h-1v1h-4v-1h-1V6h1z"/><path fill="#fff" d="M27 7h2v3h-2z"/>
+ <path fill="var(--rim)" d="M18 35h20v2H18z"/><path fill="var(--shade)" d="M19 36h18v1H19z"/>
+</g>
+<path fill="var(--far)" d="M171 50h18v2h2v1h-22v-1h2zM168 54h24v1h-24z"/>
+<use href="#bush" x="78" y="42"/><use href="#bush" x="113" y="42"/><use href="#bush" x="133" y="42"/><use href="#bush" x="142" y="42"/><use href="#bush" x="200" y="42"/><use href="#bush" x="225" y="42"/><use href="#bush" x="281" y="42"/>
+<g transform="translate(249 37)">
+<path fill="var(--bark)" d="M6 6h3v7H6z"/><path fill="var(--rim)" d="M0 0h15v9H0z"/><path fill="var(--building)" d="M1 1h13v7H1z"/>
+<path fill="var(--rim)" d="M3 2h1v3H3zm4 0h1v3H7zM4 5h1v1H4zm2 0h1v1H6zM5 6h1v1H5zm4-4h1v5H9zm2 0h1v5h-1z"/></g>
+</svg>
+</template></body></html>
