@@ -273,10 +273,10 @@ footer a{white-space:nowrap}
 .kanto5g .base-choice{color:var(--on-tint);margin-top:12px}
 .sinjoh .guide .steps p+p{margin-top:7px}
 .sinjoh .guide strong{overflow-wrap:anywhere}
-/* Kanto 5G. Il paesaggio della schermata iniziale resta dietro al logo del portale. */
+/* Kanto 5G. Il ritaglio esclude il bordo di Discord dal PNG originale. */
 .kanto5g .art{background:#142c4c url(assets/kanto-home.png) center top/auto 135% no-repeat}
-.kanto5g .art .game-logo{inset:27px 4% 7%;background-image:url(assets/kanto5g-logo.webp)}
-.k5-icon{border-radius:10px;flex:none}
+.kanto5g .art .game-logo{inset:27px 0 7%;margin:auto;height:min(72px,calc(93% - 27px));aspect-ratio:1;background:url(assets/k5-discord.png) 27% 45%/124.56% auto no-repeat;border-radius:26%;box-shadow:0 0 0 1px #98dcff50,0 3px 8px #0005}
+.k5-icon{object-fit:cover;object-position:28% center;clip-path:inset(3% round 26%);flex:none}
 .kanto5g .intro a{white-space:nowrap}
 .k5-downloads{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:21px}
 .k5-downloads .button{padding:12px 14px;gap:11px;font-size:17px}
@@ -303,7 +303,7 @@ footer a{white-space:nowrap}
   .k5-downloads small{font-size:12px}
   .k5-downloads .button:not(.k5-web):not(.k5-ios) .icon:last-child{display:none}
   .k5-downloads .icon:first-child{width:21px;height:21px}
-  .k5-icon{width:33px;height:33px;border-radius:8px}
+  .k5-icon{width:33px;height:33px}
 }
 @media(max-width:385px){
   .k5-downloads .button{padding:10px 8px;gap:6px}
@@ -337,7 +337,7 @@ footer a{white-space:nowrap}
   .game .art{aspect-ratio:1.75}
 }
 @media(max-width:760px){
-  .kanto5g .art .game-logo{inset:5% 4%}
+  .kanto5g .art .game-logo{inset:0;height:min(68px,86%)}
 }
 @media(max-width:599px){
   .games{grid-template-columns:repeat(6,minmax(0,1fr))}
