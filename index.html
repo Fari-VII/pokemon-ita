@@ -17,11 +17,15 @@
   <meta property="og:image:alt" content="FariVII · Pokémon in italiano. Boundless Black 2, Quetzal, Añil, Heartfelt Gold, Platinum Reforged, Sinjoh Chronicles, Wishes of Tomorrow e Kanto 5G.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/ball.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/jersey10.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="fonts/MonaSans/MonaSansVF.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stile.css?v=loghi10">
-  <script src="tema.js?v=galleria1"></script>
-  <script src="portale.js?v=galleria1" defer></script>
+  <link rel="stylesheet" href="fonts/MonaSans/mona-sans.css">
+<link rel="stylesheet" href="fonts/DepartureMono/departure-mono.css">
+<link rel="preload" href="assets/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/MonaSans/GalleriaSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stile.css?v=accesso1">
+  <link rel="preload" as="image" href="assets/anil-title.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/sinjoh-notte.webp" media="(max-width:680px) and (min-height:540px)" fetchpriority="high">
+<script src="tema.js?v=galleria1"></script>
+  <script src="portale.js?v=accesso1" defer></script>
 </head>
 <body class="G" id="inizio"><svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></symbol><symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5.5zM8 12l3 3 5-6"/></symbol><symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01"/></symbol><symbol id="cart" viewBox="0 0 24 24"><path d="M5 2h12l3 3v17H4V2zM8 2v8h8V2M8 22v-7h8v7m-4-7v7"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol><symbol id="share" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4l10-1.4V11H1zm12-1.7L23 1v10H13zM1 13h10v8.4L1 20zm12 0h10v10l-10-1.4z"/></symbol><symbol id="android" viewBox="0 0 24 24"><path d="m6 7-2-4m14 4 2-4M2 17a10 10 0 0 1 20 0zM8 13h.1m7.9 0h.1"/></symbol><symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 5 5 11 .5 4-3 5-5 2l-2-3H9l-2 3c-2 3-5.5 2-5-2C3 10 4 5 7 5zm-.5 3v5M4 10.5h5m8-1.5h.2M15 12h.2"/></symbol></svg>
 <div id="app">
@@ -45,18 +49,18 @@
   <input hidden type="file" id="file-boundless" accept=".nds">
   <div class="drop">
     <div class="initial">
-      <button type="button" class="button choose"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
-      <span class="drag">oppure trascinalo qui</span>
-      <small>Nero 2 in inglese o Boundless 1.1.0 in inglese · 512 MiB</small>
+<small id="base-boundless">Nero 2 o Boundless 1.1.0 in inglese · 512&nbsp;MiB</small>
+<button type="button" class="button choose" aria-describedby="base-boundless avvio-boundless"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
+<span class="drag">oppure trascinalo qui</span>
     </div>
     <div class="feedback" hidden>
-      <b class="status" role="status" aria-live="polite"></b>
-      <progress max="100" value="0" aria-label="Avanzamento"></progress>
-      <a class="button result" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
-      <button class="reset">Annulla</button>
+      <b class="status" id="stato-boundless" role="status" aria-atomic="true"></b>
+      <span class="percent" aria-hidden="true"></span><progress max="100" value="0" aria-label="Avanzamento"></progress>
+      <a class="button result" aria-describedby="stato-boundless" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
+      <button class="reset" aria-describedby="stato-boundless">Annulla</button>
     </div>
   </div>
-  <div class="trust"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Il file resta sul tuo dispositivo.</div>
+  <div class="trust" id="avvio-boundless"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span>La patch si applica in automatico sul tuo dispositivo.</span></div>
 </div>
   <details class="manual"><summary>Preferisci applicare la patch a mano?</summary>
   <p><b>Se hai Nero 2 in inglese</b></p>
@@ -67,8 +71,8 @@
   <li><a href="patch/BB2-1.1.0-ENG-a-Definitive-ITA.xdelta?v=611a576a" download>Definitive ITA (23 MB)</a></li></ul>
   <p>Apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. In <b>ROM file</b> scegli il gioco inglese corrispondente alla patch. In <b>Patch file</b> scegli il file .xdelta. Premi <b>Apply patch</b> e salva il risultato con un nome nuovo.</p></details></div>
       <div class="guide" id="guida-boundless">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h3>
-        <ol class="steps"><li><b>Prepara il file di partenza</b><p>Usa <strong>Nero 2 in inglese</strong> (Pokémon Black Version 2, USA/Europa) oppure <strong>Boundless 1.1.0 in inglese</strong>. Se il gioco è in un archivio, estrai il file <strong>.nds</strong>.</p>
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h2>
+        <ol class="steps" role="list"><li><b>Prepara il file di partenza</b><p>Usa <strong>Nero 2 in inglese</strong> (Pokémon Black Version 2, USA/Europa) oppure <strong>Boundless 1.1.0 in inglese</strong>. Se il gioco è in un archivio, estrai il file <strong>.nds</strong>.</p>
  <p><a target="_blank" rel="noopener noreferrer" href="https://dsi.cfw.guide/it_IT/dumping-game-cards.html">Come copiare la tua cartuccia DS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p></li>
  <li><b>Scegli Standard o Definitive</b><p>Premi <strong>Scegli file .nds</strong> e seleziona il gioco in inglese. Il sito riconosce il file e applica tutto in automatico. Puoi creare la <strong>Definitive ITA</strong> direttamente da Nero 2.</p></li>
  <li><b>Scarica il risultato e gioca</b><p>Lascia aperta la pagina fino alla conferma. Scarica il nuovo file .nds e aprilo con <a target="_blank" rel="noopener noreferrer" href="https://melonds.kuribo64.net/downloads.php">melonDS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Conserva una copia del tuo .sav prima di cambiare versione.</p></li></ol>
@@ -97,25 +101,25 @@
   <input hidden type="file" id="file-quetzal" accept=".gba">
   <div class="drop">
     <div class="initial">
-      <button type="button" class="button choose"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .gba</button>
-      <span class="drag">oppure trascinalo qui</span>
-      <small>Emerald USA · 16 MiB · CRC32 1F1C08FB</small>
+<small id="base-quetzal">Smeraldo in inglese (Emerald USA/Europa) · 16&nbsp;MiB</small>
+<button type="button" class="button choose" aria-describedby="base-quetzal avvio-quetzal"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .gba</button>
+<span class="drag">oppure trascinalo qui</span>
     </div>
     <div class="feedback" hidden>
-      <b class="status" role="status" aria-live="polite"></b>
-      <progress max="100" value="0" aria-label="Avanzamento"></progress>
-      <a class="button result" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
-      <button class="reset">Annulla</button>
+      <b class="status" id="stato-quetzal" role="status" aria-atomic="true"></b>
+      <span class="percent" aria-hidden="true"></span><progress max="100" value="0" aria-label="Avanzamento"></progress>
+      <a class="button result" aria-describedby="stato-quetzal" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
+      <button class="reset" aria-describedby="stato-quetzal">Annulla</button>
     </div>
   </div>
-  <div class="trust"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Il file resta sul tuo dispositivo.</div>
+  <div class="trust" id="avvio-quetzal"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span>La patch si applica in automatico sul tuo dispositivo.</span></div>
 </div>
  <details class="manual"><summary>Preferisci applicare la patch a mano?</summary>
  <p><a href="patch/Quetzal-ITA-7B22-J5-da-Emerald-USA.bps" download>Scarica la patch unica BPS 7B22-J5 (15 MB)</a>. Apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. In <b>ROM file</b> seleziona il file .gba originale di Emerald USA in inglese. In <b>Patch file</b> seleziona la BPS.</p>
  <p>Premi <b>Apply patch</b>. Salva il risultato come <strong>Pokemon-Quetzal-ITA-7B22-J5.gba</strong>. La traduzione è già inclusa.</p></details></div>
       <div class="guide" id="guida-quetzal">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h3>
-        <ol class="steps"><li><b>Prepara Emerald USA in inglese</b><p>Usa una copia originale di Pokémon Emerald Version (USA, Europe). Se hai uno ZIP, estrai il file <strong>.gba</strong>. Anche per aggiornare Quetzal, riparti sempre da Emerald senza modifiche.</p>
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h2>
+        <ol class="steps" role="list"><li><b>Prepara Emerald USA in inglese</b><p>Usa una copia originale di Pokémon Emerald Version (USA, Europe). Se hai uno ZIP, estrai il file <strong>.gba</strong>. Anche per aggiornare Quetzal, riparti sempre da Emerald senza modifiche.</p>
  <p>Se usi un lettore GB Operator, scarica <a target="_blank" rel="noopener noreferrer" href="https://www.epilogue.co/software/playback">Playback<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>, inserisci la cartuccia e nella scheda <strong>Data</strong> scegli <a target="_blank" rel="noopener noreferrer" href="https://www.epilogue.co/support/playing-games/data-tab">Backup Game<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>.</p></li>
  <li><b>Applica la patch unica</b><p>Premi <strong>Scegli file .gba</strong> e seleziona Emerald USA. La pagina verifica il file e applica la 7B22-J5. La patch include sia <a target="_blank" rel="noopener noreferrer" href="https://www.pokemonquetzal.app/es/">Quetzal<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> sia la traduzione italiana.</p></li>
  <li><b>Salva e avvia Quetzal</b><p>Scarica il nuovo file .gba e aprilo in un emulatore GBA come <a target="_blank" rel="noopener noreferrer" href="https://mgba.io/downloads.html">mGBA<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Conserva il file originale. La patch non converte le partite di Emerald.</p></li></ol>
@@ -142,8 +146,8 @@
  <p>Nome del pacchetto · <code>com.luca.pokemonanil</code></p>
  <p>SHA-256 dell’APK 5.14<br><code>60786cbe67cd552a61907c7b5e878b6e4211b989637b2028b7c337d283e38ad2</code></p></details></div>
       <div class="guide" id="guida-anil">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Come installare il gioco</h3>
-        <ol class="steps"><li><b>Su Windows</b><p>Scarica lo ZIP e fai clic destro sul file. Seleziona <strong>Estrai tutto</strong>. Apri la cartella <strong>Pokemon Anil ITA</strong> estratta e avvia <strong>Game.exe</strong>.</p></li>
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Come installare il gioco</h2>
+        <ol class="steps" role="list"><li><b>Su Windows</b><p>Scarica lo ZIP e fai clic destro sul file. Seleziona <strong>Estrai tutto</strong>. Apri la cartella <strong>Pokemon Anil ITA</strong> estratta e avvia <strong>Game.exe</strong>.</p></li>
  <li><b>Su Android</b><p>Serve Android 5.0 o successivo su sistema ARM a 64 bit. Scarica l’APK, aprilo dalla cartella <strong>Download</strong> e segui le istruzioni d’installazione. Al primo avvio attendi l’estrazione dei dati.</p></li>
  <li><b>Hai già una partita?</b><p>Conserva una copia dei salvataggi. Su Windows la versione ita-2 contiene già la correzione dell’errore all’avvio.</p></li></ol>
         <details><summary>Windows · Errore Multi Save.rb:783</summary>
@@ -173,18 +177,18 @@
   <input hidden type="file" id="file-heartfelt" accept=".nds">
   <div class="drop">
     <div class="initial">
-      <button type="button" class="button choose"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
-      <span class="drag">oppure trascinalo qui</span>
-      <small>HeartGold USA o Heartfelt Gold 1.0.15 in inglese</small>
+<small id="base-heartfelt">HeartGold USA o Heartfelt Gold 1.0.15 in inglese</small>
+<button type="button" class="button choose" aria-describedby="base-heartfelt avvio-heartfelt"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
+<span class="drag">oppure trascinalo qui</span>
     </div>
     <div class="feedback" hidden>
-      <b class="status" role="status" aria-live="polite"></b>
-      <progress max="100" value="0" aria-label="Avanzamento"></progress>
-      <a class="button result" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
-      <button class="reset">Annulla</button>
+      <b class="status" id="stato-heartfelt" role="status" aria-atomic="true"></b>
+      <span class="percent" aria-hidden="true"></span><progress max="100" value="0" aria-label="Avanzamento"></progress>
+      <a class="button result" aria-describedby="stato-heartfelt" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
+      <button class="reset" aria-describedby="stato-heartfelt">Annulla</button>
     </div>
   </div>
-  <div class="trust"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Il file resta sul tuo dispositivo.</div>
+  <div class="trust" id="avvio-heartfelt"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span>La patch si applica in automatico sul tuo dispositivo.</span></div>
 </div>
         <details class="manual"><summary>Scarica le patch e applicale a mano</summary>
           <p>Se parti da HeartGold USA, scegli una sola patch inglese di Trinsic64. Apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>, seleziona il gioco in <b>ROM file</b> e la patch in <b>Patch file</b>. Premi <b>Apply patch</b> e salva il nuovo .nds.</p>
@@ -196,8 +200,8 @@
         </details>
       </div>
       <div class="guide" id="guida-heartfelt">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h3>
-        <ol class="steps"><li><b>Prepara il file .nds</b><p>Usa una copia di <strong>Pokémon HeartGold Version</strong> americana in inglese da 128 MiB. Se il file è in uno ZIP, estrailo prima.</p><p><a target="_blank" rel="noopener noreferrer" href="https://dsi.cfw.guide/it_IT/dumping-game-cards.html">Guida alla copia della cartuccia DS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p></li>
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h2>
+        <ol class="steps" role="list"><li><b>Prepara il file .nds</b><p>Usa una copia di <strong>Pokémon HeartGold Version</strong> americana in inglese da 128 MiB. Se il file è in uno ZIP, estrailo prima.</p><p><a target="_blank" rel="noopener noreferrer" href="https://dsi.cfw.guide/it_IT/dumping-game-cards.html">Guida alla copia della cartuccia DS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p></li>
           <li><b>Seleziona l’inquadratura e il gioco</b><p>Premi <strong>Scegli file .nds</strong>. La pagina scarica la patch di <a target="_blank" rel="noopener noreferrer" href="https://trinsic64.github.io/Heartfelt-Gold/">Trinsic64<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> e applica la traduzione italiana 1.0.</p>
           <p><strong>Hai già Heartfelt Gold 1.0.15 in inglese?</strong> Sceglilo direttamente. In questo caso il gioco conserva la sua inquadratura, qualunque opzione tu abbia selezionato.</p></li>
           <li><b>Scarica Heartfelt Gold in italiano</b><p>Attendi la conferma, salva il nuovo file .nds e aprilo in <a target="_blank" rel="noopener noreferrer" href="https://melonds.kuribo64.net/downloads.php">melonDS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Conserva una copia del salvataggio prima di cambiare versione.</p></li></ol>
@@ -229,18 +233,18 @@
   <input hidden type="file" id="file-platinum" accept=".nds">
   <div class="drop">
     <div class="initial">
-      <button type="button" class="button choose"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
-      <span class="drag">oppure trascinalo qui</span>
-      <small>Platinum USA 1.1 in inglese · 128&nbsp;MiB</small>
+<small id="base-platinum">Platinum USA 1.1 in inglese · 128&nbsp;MiB</small>
+<button type="button" class="button choose" aria-describedby="base-platinum avvio-platinum"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .nds</button>
+<span class="drag">oppure trascinalo qui</span>
     </div>
     <div class="feedback" hidden>
-      <b class="status" role="status" aria-live="polite"></b>
-      <progress max="100" value="0" aria-label="Avanzamento"></progress>
-      <a class="button result" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
-      <button class="reset">Annulla</button>
+      <b class="status" id="stato-platinum" role="status" aria-atomic="true"></b>
+      <span class="percent" aria-hidden="true"></span><progress max="100" value="0" aria-label="Avanzamento"></progress>
+      <a class="button result" aria-describedby="stato-platinum" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
+      <button class="reset" aria-describedby="stato-platinum">Annulla</button>
     </div>
   </div>
-  <div class="trust"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Il file resta sul tuo dispositivo.</div>
+  <div class="trust" id="avvio-platinum"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span>La patch si applica in automatico sul tuo dispositivo.</span></div>
 </div>
         <details class="manual"><summary>Preferisci applicare la patch a mano?</summary>
           <p><a href="patch/Platinum-Reforged-ITA-0.8.2-beta-da-Platinum-USA-Rev1.bps" download>Scarica la patch unica 0.8.2 ITA (BPS, 43 MB)</a>. Apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>, scegli Platinum USA Rev. 1 in <b>ROM file</b> e il file .bps in <b>Patch file</b>.</p>
@@ -248,8 +252,8 @@
         </details>
       </div>
       <div class="guide" id="guida-platinum">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h3>
-        <ol class="steps"><li><b>Prepara Platinum in inglese</b><p>Su Vimm’s Lair seleziona <strong>1.1</strong> nel menu <strong>Version</strong> prima di premere <strong>Download</strong>. Serve l’edizione USA (Rev. 1). Estrai il file <strong>.nds</strong> dall’eventuale archivio.</p><p><a target="_blank" rel="noopener noreferrer" href="https://dsi.cfw.guide/it_IT/dumping-game-cards.html">Guida alla copia della cartuccia DS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p></li>
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h2>
+        <ol class="steps" role="list"><li><b>Prepara Platinum in inglese</b><p>Su Vimm’s Lair seleziona <strong>1.1</strong> nel menu <strong>Version</strong> prima di premere <strong>Download</strong>. Serve l’edizione USA (Rev. 1). Estrai il file <strong>.nds</strong> dall’eventuale archivio.</p><p><a target="_blank" rel="noopener noreferrer" href="https://dsi.cfw.guide/it_IT/dumping-game-cards.html">Guida alla copia della cartuccia DS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p></li>
           <li><b>Applica la patch italiana</b><p>Premi <strong>Scegli file .nds</strong> e seleziona Platinum USA 1.1 senza modifiche. Il sito verifica il file e applica la patch automaticamente. Non serve scaricare Reforged in inglese.</p></li>
           <li><b>Scarica e avvia Reforged</b><p>Salva il nuovo file .nds e aprilo con <a target="_blank" rel="noopener noreferrer" href="https://melonds.kuribo64.net/downloads.php">melonDS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Se hai già una partita, segui prima le istruzioni qui sotto.</p></li></ol>
         <details><summary>Come continuo la mia partita nella 0.8.2?</summary>
@@ -277,7 +281,7 @@
     <noscript><h1 id="tit-sinjoh">Pokémon Sinjoh Chronicles · Windows · Beta 0.5.0</h1></noscript>
     <div class="split">
       <div class="action">
-        <p class="intro">L’italiano è già incluso. Scegli il tuo dispositivo e scarica il gioco senza applicare patch.</p>
+        <p class="intro">L’italiano è già incluso. Per il primo avvio ti servono <a href="#guida-sinjoh">due file .nds</a>, anche su Android.</p>
         <aside class="sinjoh-saves" id="sinjoh-salvataggi">
           <strong>Su Windows la 0.5.0 richiede una nuova partita.</strong>
           I salvataggi della 0.3.3 restano sul PC, ma la 0.5.0 non li apre. Per continuare la tua partita, conserva la 0.3.3 e fai una copia dei salvataggi.
@@ -302,7 +306,7 @@
         <aside class="game-bases" aria-labelledby="tit-sinjoh-basi">
           <b id="tit-sinjoh-basi">Scarica i giochi base</b>
           <p>Versioni italiane su Vimm’s Lair</p>
-          <a class="button base-game" href="https://vimm.net/vault/33239" target="_blank" rel="noopener noreferrer" aria-label="Scarica Pokémon Platino da Vimm’s Lair, necessario">
+          <a class="button base-game" href="https://vimm.net/vault/33239" target="_blank" rel="noopener noreferrer" aria-label="Pokémon Platino, necessario. Apri Vimm’s Lair">
             <svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Pokémon Platino
             <small>Necessario</small><svg class="icon" aria-hidden="true"><use href="#share"/></svg>
           </a>
@@ -318,8 +322,8 @@
         </aside>
       </div>
       <div class="guide" id="guida-sinjoh">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida al primo avvio</h3>
-        <ol class="steps">
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida al primo avvio</h2>
+        <ol class="steps" role="list">
           <li><b>Installa il gioco</b>
             <p><strong>Windows</strong> · Estrai tutto lo ZIP in una <strong>nuova cartella</strong> e apri <strong>PokemonSinjoh<wbr>Chronicles.exe</strong>. Lascia il file .pck e la cartella <strong>epic</strong> accanto al programma.</p>
             <p><strong>Mac</strong> · Estrai lo ZIP, trascina <strong>Sinjoh Chronicles.app</strong> in Applicazioni e aprila.</p>
@@ -354,26 +358,26 @@
   <input hidden type="file" id="file-wishes" accept=".gba">
   <div class="drop">
     <div class="initial">
-      <button type="button" class="button choose"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .gba</button>
-      <span class="drag">oppure trascinalo qui</span>
-      <small>Emerald USA/Europa · 16 MiB · CRC32 1F1C08FB</small>
+<small id="base-wishes">Smeraldo in inglese (Emerald USA/Europa) · 16&nbsp;MiB</small>
+<button type="button" class="button choose" aria-describedby="base-wishes avvio-wishes"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Scegli file .gba</button>
+<span class="drag">oppure trascinalo qui</span>
     </div>
     <div class="feedback" hidden>
-      <b class="status" role="status" aria-live="polite"></b>
-      <progress max="100" value="0" aria-label="Avanzamento"></progress>
-      <a class="button result" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
-      <button class="reset">Annulla</button>
+      <b class="status" id="stato-wishes" role="status" aria-atomic="true"></b>
+      <span class="percent" aria-hidden="true"></span><progress max="100" value="0" aria-label="Avanzamento"></progress>
+      <a class="button result" aria-describedby="stato-wishes" hidden><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>Scarica il gioco in italiano</a>
+      <button class="reset" aria-describedby="stato-wishes">Annulla</button>
     </div>
   </div>
-  <div class="trust"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Il file resta sul tuo dispositivo.</div>
+  <div class="trust" id="avvio-wishes"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span>La patch si applica in automatico sul tuo dispositivo.</span></div>
 </div>
  <details class="manual"><summary>Preferisci applicare la patch a mano?</summary>
   <p><a href="patch/Wishes-of-Tomorrow-ITA-0.9-da-Emerald-USA.bps" download>Scarica la patch BPS italiana 0.9 (20 MB)</a> e apri <a target="_blank" rel="noopener noreferrer" href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>.</p>
   <p>In <b>ROM file</b> scegli Emerald in inglese senza modifiche. In <b>Patch file</b> scegli la BPS appena scaricata. Premi <b>Apply patch</b> e salva il nuovo file .gba.</p>
  </details></div>
       <div class="guide" id="guida-wishes">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h3>
-        <ol class="steps">
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Guida passo passo</h2>
+        <ol class="steps" role="list">
           <li><b>Prepara il file di Emerald</b><p>Usa una copia originale di Pokémon Emerald Version (USA, Europe). Se hai uno ZIP, estrai il file <strong>.gba</strong>. Anche per aggiornare una vecchia beta, riparti da Emerald.</p></li>
           <li><b>Applica la patch italiana</b><p>Premi <strong>Scegli file .gba</strong> e seleziona Emerald. Il sito controlla il file e applica la patch in automatico. Non serve scaricare prima Wishes of Tomorrow in inglese.</p></li>
           <li><b>Avvia il gioco</b><p>Premi <strong>Scarica il gioco in italiano</strong> e apri il nuovo file .gba in un emulatore per Game Boy Advance come <a target="_blank" rel="noopener noreferrer" href="https://mgba.io/downloads.html">mGBA<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>.</p></li>
@@ -440,7 +444,7 @@
         <p class="k5-source">Le app verificano all’avvio se ci sono aggiornamenti dei contenuti. <a href="https://k5-wiki.pages.dev/download/" target="_blank" rel="noopener noreferrer">Guida originale di K5<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a></p>
       </div>
       <div class="guide" id="guida-kanto5g">
-        <h3><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Primo avvio</h3>
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Primo avvio</h2>
         <p>Scegli <strong>un gioco per ogni coppia</strong>. Estrai i tre file <strong>.nds</strong> dagli archivi e importali quando K5 te lo chiede.</p>
         <aside class="game-bases" aria-labelledby="tit-k5-basi">
           <b id="tit-k5-basi">Scarica i giochi base</b>
@@ -536,7 +540,7 @@
       <p>Pokémon Sinjoh Chronicles (Cronache di Sinjoh) è un fangame gratuito di Estelle V. I crediti completi sono nel gioco.</p>
       <p><a target="_blank" rel="noopener noreferrer" href="https://flatfootlabs.com/">Pokémon Wishes of Tomorrow<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a> di Flatfoot Games. Traduzione italiana beta 0.9 di FariVII e della sua Community per la versione 1.3.1. <a href="assets/wishes-1920x1080.webp" download>Scarica il logo in Full HD</a>.</p>
       <p><a href="https://k5-wiki.pages.dev/download/" target="_blank" rel="noopener noreferrer">Pokémon Kanto 5G<svg class="icon" aria-hidden="true"><use href="#share"/></svg></a>. Traduzione italiana di FariVII e della community. Marchio K5 del progetto, riprodotto in alta definizione per il portale.</p>
-      <p>Caratteri <a href="assets/OFL-jersey10.txt">Jersey 10</a>, <a href="fonts/MonaSans/OFL.txt">Mona Sans</a> e <a href="fonts/DepartureMono/OFL.txt">Departure Mono</a> distribuiti con licenza SIL Open Font License.</p>
+      <p>Caratteri <a href="assets/OFL-jersey10.txt">Jersey 10</a>, Galleria Sans (adattamento di <a href="fonts/MonaSans/OFL.txt">Mona Sans</a>) e <a href="fonts/DepartureMono/OFL.txt">Departure Mono</a> distribuiti con licenza SIL Open Font License.</p>
       <p>Pokémon e i marchi appartengono ai rispettivi titolari.</p>
     </details>
 </template>

@@ -40,13 +40,13 @@ const logo=g=>`<span class="logo ${g.id}" role="img" aria-label="${g.name}"></sp
 const banner=g=>`<span aria-hidden="true" class="view ${g.id}"><span class="world"></span>${logo(g)}</span>`;
 const brand=`<a href="#inizio" class="brand" aria-label="FariVII, inizio"><i class="brand-ball" aria-hidden="true"></i><span>Fari<b>VII</b></span></a>`;
 const flag='<span class="flag"><i></i> ITA</span>';
-const help=`<button data-help aria-label="Come si gioca">${ico('book')}<span>Guida</span></button>`;
+const help=`<button data-help aria-label="Guida per iniziare" aria-haspopup="dialog">${ico('book')}<span>Guida</span></button>`;
 const modalClose=`<div class="close-holder"><button class="dismiss" data-close aria-label="Chiudi">${ico('close')}</button></div>`;
 let likes=new Set(),filter='all',query='';
 try{likes=new Set(JSON.parse(localStorage.getItem('fari-galleria-fav')||'[]'))}catch{}
 const like=g=>`<button class="like" data-like="${g.id}" aria-pressed="${likes.has(g.id)}" aria-label="Preferiti, ${bname(g)}">${ico('heart')}</button>`;
 const fav=`<button data-fav aria-label="Preferiti" aria-haspopup="dialog">${ico('heart')}<span>Preferiti</span><em>${likes.size||''}</em></button>`;
-const find=`<label class="find">${ico('search')}<input type="search" aria-label="Cerca fra i giochi" placeholder="Cerca un gioco…" maxlength="60" autocomplete="off"></label>`;
+const find=`<label class="find">${ico('search')}<input type="search" aria-label="Cerca un gioco" placeholder="Cerca un gioco…" enterkeyhint="search" maxlength="60" autocomplete="off"></label>`;
 const title=name=>`<h2 id="titolo">${name}</h2>`;
 function pop(html){
  modal.innerHTML=modalClose+html;
@@ -55,26 +55,42 @@ function pop(html){
  modal.scrollTop=0; modal.querySelector('[data-close]').focus({preventScroll:true});
 }
 function explain(){
- pop(`<div class="paper help">${title('Come si gioca?')}<p>Scegli il nome o la copertina di un gioco. Nella stessa pagina trovi i file che servono, i pulsanti e la guida.</p>
- <h3>${ico('tools')} Patch italiana</h3><p>Controlla la lingua e la versione del gioco di partenza. Estrai il file dall’archivio e premi <b>Scegli file .nds</b> o <b>Scegli file .gba</b>. La patch si applica automaticamente sul dispositivo. Quando è pronta, scarica la copia in italiano.</p>
- <h3>${ico('download')} Download diretto</h3><p>Leggi i requisiti e gli avvisi sui salvataggi prima di scegliere il pacchetto per il tuo dispositivo.</p>
+ pop(`<div class="paper help">${title('Come si gioca?')}<p>Apri la copertina del gioco che ti interessa. Ogni scheda ti spiega quali file servono e come iniziare.</p>
+ <h3>${ico('tools')} Patch italiana</h3><p>Una patch modifica una copia del gioco di partenza. Controlla la lingua e la versione indicate nella scheda. Se hai un file ZIP, estrailo prima. Premi <b>Scegli file .nds</b> o <b>Scegli file .gba</b>. La patch si applica automaticamente sul dispositivo. Quando è pronta, scarica la copia in italiano.</p>
+ <h3>${ico('download')} Download diretto</h3><p>Scegli la versione per il tuo dispositivo. Per <b>Pokémon Añil</b> basta il pacchetto del gioco. Per <b>Cronache di Sinjoh</b> prepara anche i due file indicati nella guida.</p>
  <h3>${ico('globe')} Gioco nel browser</h3><p>Per Kanto 5G prepara i tre file .nds indicati nella guida e premi <b>Gioca nel browser</b>. Salva prima di chiudere la scheda.</p>
  <button class="outline" data-faq>Domande frequenti ${ico('go')}</button></div>`);
 }
 
 const action=g=>g.patch?'Patch italiana':g.i===7?'Web e download':'Download diretto';
-const drawer=`<button data-lookup aria-label="Cerca un gioco">${ico('search')}</button>`;
+const drawer=`<button data-lookup aria-label="Cerca un gioco" aria-haspopup="dialog">${ico('search')}</button>`;
 const hue=`<button data-theme aria-label="Tema scuro" aria-pressed="false" title="Tema scuro">
 <svg class="sun" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M8 0h2v3H8zM8 15h2v3H8zM0 8h3v2H0zM15 8h3v2h-3zM2 2h2v1h1v2H3V4H2zm12 0h2v2h-1v1h-2V3h1zM3 13h2v2H4v1H2v-2h1zm10 0h2v1h1v2h-2v-1h-1zM7 5h4v1h1v1h1v4h-1v1h-1v1H7v-1H6v-1H5V7h1V6h1z"/></svg>
 <svg class="moon" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M7 1h2v2H7v4h1v2h2v1h3v1h3v2h-1v1h-1v1h-2v1H6v-1H4v-1H3v-2H2V6h1V4h2V2h2zM13 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/></svg></button>`;
-const nav=`<header><div class="wrap">${brand}<nav aria-label="Menu principale"><button data-main aria-current="page">${ico("pad")}<span>Giochi</span></button>${fav}${help}</nav>
+const nav=`<button class="skip" data-skip>Vai al contenuto</button><header><div class="wrap">${brand}<nav aria-label="Menu principale"><button data-main aria-current="page">${ico("pad")}<span>Giochi</span></button>${fav}${help}</nav>
 <div class="extra"><div class="q">${find}<kbd>/</kbd></div>${drawer}${hue}</div></div></header>`;
 const bottom=`<footer><div class="town">${document.querySelector('#percorso').innerHTML}</div>
 <div class="foot wrap"><span>${flag}<span>FariVII · Pokémon in italiano</span></span><button data-faq>Domande frequenti e crediti ${ico('right')}</button></div></footer>`;
 const tabs=`<div class="types" role="group" aria-label="Tipo di gioco">${['Tutti','Patch','Download'].map((n,j)=>`<button data-type="${j}" aria-pressed="${!j}">${n}</button>`).join('')}</div>`;
 const empty=`<div class="nothing" role="status" hidden><p>Nessun gioco trovato.</p><button class="outline" data-reset>Mostra tutti</button></div>`;
 const norm=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const matches=(g,s)=>norm([g.name,g.label,g.base,g.region,g.short,action(g),g.i===7?'K5':g.i===5?'Cronache di Sinjoh':''].join(' ')).includes(norm(s));
+const aliases={
+  boundless:'black 2 bb2 standard definitive',
+  quetzal:'emerald smeraldo usa',
+  heartfelt:'heart gold oro',
+  platinum:'platinum usa platino 1.1',
+  anil:'pc apk',
+  sinjoh:'cronache di sinjoh pc mac apk',
+  wishes:'emerald smeraldo usa',
+  kanto5g:'k5 windows mac macos linux ios iphone ipad android apk browser'
+};
+const words=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+const termsByGame=games.map(g=>words([g.name,g.label,g.base,g.region,g.short,g.ver,action(g),aliases[g.id]].join(' ')));
+const matches=(g,s)=>{
+  const terms=termsByGame[g.i];
+  const q=words(s).replace(/^pokemon(?: |$)/,'');
+  return q.split(' ').every(word=>terms.includes(word))||terms.replaceAll(' ','').includes(q.replaceAll(' ',''));
+};
 let savedPage=null;
 async function copyGame(b){
  const url=portal+'#'+b.dataset.copy;
@@ -96,25 +112,31 @@ function drawFavorites(){
 }
 function lookup(stars=false,q=''){
  savedPage={stars,q};
- pop(`<div class="paper help">${title(stars?'I tuoi preferiti':'Cerca un gioco')}${find}<div class="searchResults" aria-live="polite"></div></div>`);
- const input=$('dialog input');input.value=q;
+ pop(`<div class="paper help">${title(stars?'I tuoi preferiti':'Cerca un gioco')}${find}<span class="sr" role="status" id="matches-total"></span><div class="searchResults" id="matches"></div></div>`);
+ const input=$('dialog input');input.setAttribute('aria-controls','matches');input.value=q;
  input.addEventListener('input',()=>{savedPage.q=input.value;results()});
  input.focus({preventScroll:true});results()
 }
 function results(){
  const arr=games.filter(g=>(!savedPage.stars||likes.has(g.id))&&matches(g,savedPage.q));
+ $('#matches-total').textContent=arr.length?(arr.length===1?'Un risultato':arr.length+' risultati'):(savedPage.stars&&!likes.size?'Nessun preferito.':'Nessun gioco trovato.');
  $('.searchResults').innerHTML=arr.map(g=>`<div class="res"><button data-open="${g.i}">${banner(g)}<span>${bname(g)}<small>${action(g)}</small></span></button>${like(g)}</div>`).join('')||`<p>${savedPage.stars&&!likes.size?'Usa il cuore nella scheda di un gioco per aggiungerlo ai preferiti.':'Nessun gioco trovato.'}</p>`;
  drawFavorites()
 }
 const meta=g=>g.patch?g.label+' · Patch italiana':g.i===5?'Windows, macOS e Android':g.i===7?'Web e download':'Windows e Android';
 const bname=g=>g.id==='sinjoh'?'Cronache di Sinjoh':g.name;
-const card=g=>`<article data-entry="${g.i}"><button data-open="${g.i}" class="tile" aria-label="Apri ${bname(g)}">
+const card=g=>`<article data-entry="${g.i}"><button data-open="${g.i}" class="tile">
 ${banner(g)}<span class="caption"><strong>${bname(g)}</strong><small>${meta(g).replace('Game Boy Advance','<span class="gb">Game Boy Advance</span><span class="gba">GBA</span>').replace('Nintendo DS','<span class="longName">Nintendo DS</span><span class="shortName">NDS</span>').replace('Windows, macOS e Android','<span class="longName">Windows, macOS e Android</span><span class="shortName">PC, Mac e Android</span>')}</small></span></button>${like(g)}</article>`;
 function gallery(){
  app.insertAdjacentHTML('afterbegin',`${nav}<main id="catalog" class="wrap">
- <div class="tools"><h1 class="hero">Pokémon in italiano<i aria-hidden="true"></i></h1>${tabs}</div>
+ <div class="tools"><h1 class="hero" tabindex="-1">Pokémon in italiano<i aria-hidden="true"></i></h1>${tabs}</div>
+<p class="hint"><span>Per le patch serve il gioco base.</span> <button data-start aria-haspopup="dialog">Come funziona?</button></p>
  <div class="library">${games.map(card).join('')}</div><span class="sr" role="status" id="total"></span>${empty}</main>`);
  app.insertAdjacentHTML('beforeend',`${bottom}`);
+}
+function updateHint(){
+ $('.hint span').textContent=filter==='patch'?'Scegli un gioco e prepara il file .nds o .gba.':
+    filter==='app'?'Scegli un gioco e controlla i requisiti.':'Per le patch serve il gioco base.';
 }
 function refine(){
  const list=games.filter(g=>matches(g,query)&&(filter==='all'||(filter==='patch')===g.patch));
@@ -124,7 +146,7 @@ function refine(){
 }
 function restore(){
  query='';filter='all';
- $('.q input').value='';refine()
+ $('.q input').value='';updateHint();refine()
 }
 
 let current=null, previousButton=null, previousScroll=0, fromList=null;
@@ -147,7 +169,7 @@ function setupRecords(){
   const root=panel(g),action=root.querySelector('.action');
   root.insertAdjacentHTML('afterbegin',record(g));
   const sectionName=g.patch?'Applica la patch':g.i===7?'Scegli come giocare':'Scarica il gioco';
-  const heading=document.createElement('h3');
+  const heading=document.createElement('h2');
   heading.innerHTML=(g.patch?ico('tools'):ico('download'))+sectionName;
   action.prepend(heading);
   const field=action.querySelector('fieldset');
@@ -187,7 +209,9 @@ function show(g,anchor,focus=true){
  games.forEach(game=>panel(game).hidden=game!==g);
  document.title=g?bname(g)+' · FariVII':'Pokémon in italiano · FariVII';
  const btn=$('[data-help]');
- btn.setAttribute('aria-label',g?'Guida di '+bname(g):'Come si gioca');
+ btn.setAttribute('aria-label',g?'Guida di '+bname(g):'Guida per iniziare');
+ if(g)btn.removeAttribute('aria-haspopup');else btn.setAttribute('aria-haspopup','dialog');
+ $('[data-main]').setAttribute('aria-current',g?'false':'page');
  if(g){
   const ret=panel(g).querySelector('.return span');
   ret.textContent=fromList?(fromList.stars?'Torna ai preferiti':'Torna ai risultati'):'Torna alla galleria';
@@ -196,7 +220,10 @@ function show(g,anchor,focus=true){
   if(focus)panel(g).querySelector('h1').focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'instant'})
  }else{
-  if(focus&&previousButton?.getClientRects().length)previousButton.focus({preventScroll:true});
+  if(focus){
+      const target=previousButton?.getClientRects().length?previousButton:$('.hero');
+      target.focus({preventScroll:true});
+    }
   window.scrollTo({top:previousScroll,behavior:'instant'});
  }
 }
@@ -220,11 +247,11 @@ function backToGallery(openList=false){
  }
  if(openList&&list)lookup(list.stars,list.q);
 }
-function restoreLocation(){
+function restoreLocation(event){
  fromList=null;
  const id=location.hash.slice(1);
  const g=byAnchor(id);
- show(g,id,false);
+ show(g,id,!!event);
  if(id==='guida')explain();
  if(id==='aiuto'||id==='crediti'){faq();if(id==='crediti')$('#crediti').open=true}
 }
@@ -233,6 +260,8 @@ function route(b){
  const d=b.dataset;
  if(!modal.open)savedPage=null;
  if('close' in d)modal.close();
+ if('skip' in d)jump(current?panel(current).querySelector('h1'):$('.hero'));
+ if('start' in d)explain();
  if('open' in d)goTo(games[+d.open],null,b);
  if('jump' in d||'help' in d){if(current)jump(panel(current).querySelector('.guide'));else explain()}
  if('actions' in d&&current)jump(panel(current).querySelector('.action'));
@@ -248,8 +277,8 @@ function route(b){
  if('lookup' in d)lookup();
 
  if('copy' in d)copyGame(b);
- if('main' in d||'reset' in d){backToGallery();restore();window.scrollTo(0,0)}
- if('type' in d){filter=['all','patch','app'][d.type];refine()}
+ if('main' in d||'reset' in d){backToGallery();restore();window.scrollTo(0,0);$('.hero').focus({preventScroll:true})}
+ if('type' in d){filter=['all','patch','app'][d.type];updateHint();refine()}
 }
 gallery();setupRecords();drawFavorites();
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -270,7 +299,13 @@ document.addEventListener('click',e=>{
 });
 modal.addEventListener('close',()=>{if(!modal.open){savedPage=null;modal.replaceChildren()}});
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||modal.open||e.target.matches('input,select'))return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+  if(e.target.matches('input[type="search"]')&&e.key==='Enter'){
+    const targets=document.querySelectorAll(modal.open?'.searchResults [data-open]':'[data-entry]:not([hidden]) .tile');
+    if(targets.length===1){e.preventDefault();targets[0].click()}
+    return;
+  }
+  if(modal.open||e.target.matches('input,select,textarea'))return;
  if(e.key==='?')route($('[data-help]'));
  if(e.key==='Escape'&&current)backToGallery(true);
  if(e.key==='/'){e.preventDefault();if($('.q')?.clientWidth) $('.q input').focus();else lookup()}
@@ -283,6 +318,7 @@ function setupPicker(picker) {
   const input=get('input[type=file]'), drop=get('.drop'), initial=get('.initial'), feedback=get('.feedback');
   const status=get('.status'), progress=get('progress'), save=get('.result'), reset=get('.reset');
   const options=parent.querySelectorAll('input[type=radio]');
+  const choose=get('.choose'), percent=get('.percent');
   const edition=()=>parent.querySelector('input:checked')?.value || picker.dataset.game;
   let job=null, url=null;
   function clear() {
@@ -308,15 +344,20 @@ function setupPicker(picker) {
     status.textContent=message;
     reset.textContent=ok?'Scegli un altro file':'Riprova';
     drop.classList.toggle('error',!ok);
+    percent.textContent='';
+    if(ok && document.activeElement===reset)save.focus();
   }
   function start(file) {
     if (!file || job) return;
+    const hadFocus=initial.contains(document.activeElement)||feedback.contains(document.activeElement);
     clear();
     initial.hidden=true;
     feedback.hidden=false;
     progress.hidden=false;
     reset.textContent='Annulla';
     status.textContent='Controllo del file…';
+    percent.textContent='';
+    if(hadFocus)reset.focus();
     options.forEach(i=>i.disabled=true);
     try {
       if (!window.isSecureContext || !window.Worker || !window.crypto?.subtle) throw Error();
@@ -327,7 +368,8 @@ function setupPicker(picker) {
         if (job!==worker) return;
         if (data.type==='progress') {
           progress.value=data.percent;
-          status.textContent=data.message+' · '+data.percent+'%';
+          if(status.textContent!==data.message)status.textContent=data.message;
+          percent.textContent=data.percent+'%';
         } else if (data.type==='error') finish(false,data.message);
         else if (data.type==='done') {
           url=URL.createObjectURL(data.blob);
@@ -352,9 +394,9 @@ function setupPicker(picker) {
       'La mod di FariVII con incontri visibili sulla mappa e sfondi 3D. Aggiornata il 29 dicembre 2026 · CRC32 finale 611A576A.' :
       'La versione originale di Boundless Black 2 v1.1.0 tradotta in italiano.';
   });
-  get('.choose').addEventListener('click',()=>input.click());
+  choose.addEventListener('click',()=>input.click());
   input.addEventListener('change',()=>start(input.files[0]));
-  reset.addEventListener('click',()=>{clear();get('.choose').focus({preventScroll:true});});
+  reset.addEventListener('click',()=>{clear();choose.focus({preventScroll:true});});
   drop.addEventListener('dragover',event=>{event.preventDefault();if(!job)drop.classList.add('over');});
   drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
   drop.addEventListener('drop',event=>{
