@@ -368,16 +368,16 @@ dialog{scroll-padding-top:62px}
 .view .logo,.view .world{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-position:center;background-size:contain}
 .view .logo{z-index:1}
 .view.boundless{background:radial-gradient(ellipse at 48% 112%,#145784 0%,#142f50 29%,transparent 65%),linear-gradient(147deg,#111324 0%,#090a17 65%,#0f1935)}
-.boundless .world,.heartfelt .world{opacity:.68}
-.boundless .world::before,.heartfelt .world::before{content:'';position:absolute;left:0;top:0;width:max(1px,.53cqw);aspect-ratio:1;border-radius:50%;color:#bee4ffb5;box-shadow:6cqw 14cqw,14cqw 7cqw #fff9,9cqw 39cqw #92ccff9f,8cqw 31cqw #fff4,37cqw 7cqw #fff8,13cqw 49cqw #fff8,20cqw 42cqw #fff9,24cqw 10cqw #fff6,42cqw 46cqw #fff4,92cqw 26cqw #fff4,94cqw 47cqw #fff9,79cqw 6cqw #fff8,86cqw 41cqw #ffffff68,67cqw 14cqw #fff8,95cqw 17cqw #fff4,26cqw 51cqw #fff8,82cqw 21cqw,9cqw 22cqw #fff4,87cqw 32cqw,22cqw 28cqw #fff8,53cqw 49cqw #fff7,71cqw 53cqw #fff6,97cqw 33cqw #fff5}
+.boundless .world{opacity:.68}
+.boundless .world::before{content:'';position:absolute;left:0;top:0;width:max(1px,.53cqw);aspect-ratio:1;border-radius:50%;color:#bee4ffb5;box-shadow:6cqw 14cqw,14cqw 7cqw #fff9,9cqw 39cqw #92ccff9f,8cqw 31cqw #fff4,37cqw 7cqw #fff8,13cqw 49cqw #fff8,20cqw 42cqw #fff9,24cqw 10cqw #fff6,42cqw 46cqw #fff4,92cqw 26cqw #fff4,94cqw 47cqw #fff9,79cqw 6cqw #fff8,86cqw 41cqw #ffffff68,67cqw 14cqw #fff8,95cqw 17cqw #fff4,26cqw 51cqw #fff8,82cqw 21cqw,9cqw 22cqw #fff4,87cqw 32cqw,22cqw 28cqw #fff8,53cqw 49cqw #fff7,71cqw 53cqw #fff6,97cqw 33cqw #fff5}
 .boundless .logo{background-image:url(assets/boundless-logo.png);inset:10% 0 11%;background-position:53% center;filter:drop-shadow(0 2px 3px #01051988)}
-.view.quetzal{background:#120019}
-.quetzal .logo{background-image:url(assets/quetzal-title.png);inset:7% 0 0;background-size:100% auto;background-position:50% 0%;filter:brightness(1.32);mask-image:linear-gradient(180deg,transparent 0%,black 2% 46%,#0009 65%,#0005 100%)}
-.quetzal .world{background:linear-gradient(#0e0014 28%,#051619 87%)}
-.view.heartfelt{background:radial-gradient(ellipse at 66% -22%,#277162 0%,transparent 60%),radial-gradient(ellipse at 6% 122%,#246557 0%,transparent 55%),#052523}
-.heartfelt .world{transform:scaleX(-1)}
-.heartfelt .world::before{color:#ffe28d}
-.heartfelt .logo{inset:0;background-size:76% auto;background-position:55% 49%;background-image:url(assets/heartfelt-logo.png);filter:drop-shadow(0 2px 2px #001c16e0)}
+.view.quetzal{background:#15002a}
+.quetzal .world{background:linear-gradient(#15002a 30%,#051619 87%)}
+.quetzal .logo{background:#100020 url(assets/quetzal-title.png) 50% 3.45cqw/100% auto no-repeat;filter:brightness(1.32);mask-image:linear-gradient(180deg,#000 49%,#0009 68%,#0005 100%)}
+.view.heartfelt{background:radial-gradient(ellipse at 7% 76%,#347865 0%,transparent 48%),radial-gradient(ellipse at 88% 0%,#1e5b55 0%,transparent 55%),#052527}
+.heartfelt .world{background:url(assets/heartfelt-johto.svg) center/cover no-repeat,radial-gradient(ellipse at center,#001d22b3 15%,transparent 66%)}
+.heartfelt .world::before{content:'';position:absolute;inset:0 auto auto 0;width:.54cqw;aspect-ratio:1;border-radius:50%;color:#ffe49e;box-shadow:6cqw 14cqw,14cqw 7cqw #fff9,9cqw 20cqw #ffe1a3aa,24cqw 10cqw #fff6,42cqw 51cqw #fff6,92cqw 26cqw #fff4,94cqw 47cqw #fff9,79cqw 6cqw #fff8,86cqw 41cqw #ffffff68,67cqw 14cqw #fff8,95cqw 17cqw #fff4,82cqw 21cqw,9cqw 22cqw #fff4,87cqw 32cqw,22cqw 28cqw #fff8,53cqw 53cqw #fff7,71cqw 47cqw #fff6,97cqw 33cqw #fff5}
+.heartfelt .logo{background-image:url(assets/heartfelt-hd.webp);background-size:75% auto;background-position:67.5% 50%;filter:drop-shadow(0 .75cqw .8cqw #00161ad9)}
 .view.platinum{background:black}
 .platinum .logo{background-image:url(assets/platinum-title.png);background-size:82% auto;background-position:center -2.7cqw;mask-image:linear-gradient(90deg,transparent 9%,black 15% 85%,transparent 91%)}
 .view.anil{background:#174d64 url(assets/anil-title.png) 50% 59%/cover}
@@ -387,7 +387,7 @@ dialog{scroll-padding-top:62px}
 .sinjoh .world{background:linear-gradient(#0a0d220f,#04072855,#0a0f1b03)}
 .sinjoh .logo{background-image:url(assets/sinjoh-logo.webp);background-size:83% auto;filter:drop-shadow(0 2px 3px #090e39b3)}
 .view.wishes{background:#030204}
-.wishes .logo{background-image:url(assets/wishes.webp);background-size:cover}
+.wishes .logo{background-image:url(assets/wishes-1920x1080.webp);background-size:cover}
 .view.kanto5g{background:#010312}
 .kanto5g .logo{background-image:url(assets/k5-hd.webp);background-size:auto 131%;background-position:62% 50%}
 
