@@ -370,7 +370,12 @@ dialog{scroll-padding-top:62px}
 .view.boundless{background:radial-gradient(ellipse at 48% 112%,#145784 0%,#142f50 29%,transparent 65%),linear-gradient(147deg,#111324 0%,#090a17 65%,#0f1935)}
 .boundless .world{opacity:.68}
 .boundless .world::before{content:'';position:absolute;left:0;top:0;width:max(1px,.53cqw);aspect-ratio:1;border-radius:50%;color:#bee4ffb5;box-shadow:6cqw 14cqw,14cqw 7cqw #fff9,9cqw 39cqw #92ccff9f,8cqw 31cqw #fff4,37cqw 7cqw #fff8,13cqw 49cqw #fff8,20cqw 42cqw #fff9,24cqw 10cqw #fff6,42cqw 46cqw #fff4,92cqw 26cqw #fff4,94cqw 47cqw #fff9,79cqw 6cqw #fff8,86cqw 41cqw #ffffff68,67cqw 14cqw #fff8,95cqw 17cqw #fff4,26cqw 51cqw #fff8,82cqw 21cqw,9cqw 22cqw #fff4,87cqw 32cqw,22cqw 28cqw #fff8,53cqw 49cqw #fff7,71cqw 53cqw #fff6,97cqw 33cqw #fff5}
-.boundless .logo{background-image:url(assets/boundless-logo.png);inset:10% 0 11%;background-position:53% center;filter:drop-shadow(0 2px 3px #01051988)}
+.boundless .logo,.platinum .logo{background-image:url(assets/pokemon-giallo-blu.svg);background-size:61.83% auto}
+.boundless .logo{background-position:16.04cqw 5.28cqw;filter:drop-shadow(0 2px 3px #01051988)}
+.boundless .logo::after,.platinum .logo::after{content:'';position:absolute;inset:0;background-repeat:no-repeat}
+.boundless .logo::after{background-image:url(assets/boundless-hd.svg);background-position:16.13cqw 24.19cqw;background-size:69.89% auto}
+.platinum .logo{background-position:17.92cqw 7.17cqw}
+.platinum .logo::after{background-image:url(assets/platinum-reforged-hd.png);background-position:14.74cqw 30.18cqw;background-size:68.46% auto}
 .view.quetzal{background:#15002a}
 .quetzal .world{background:linear-gradient(#15002a 30%,#051619 87%)}
 .quetzal .world::after{content:'';position:absolute;inset:0;background:#100020 url(assets/quetzal-title.png) 50% 3.45cqw/100% auto no-repeat;filter:brightness(1.32);mask-image:linear-gradient(180deg,#000 49%,#0009 68%,#0005 100%)}
@@ -380,7 +385,7 @@ dialog{scroll-padding-top:62px}
 .heartfelt .world::before{content:'';position:absolute;inset:0 auto auto 0;width:.54cqw;aspect-ratio:1;border-radius:50%;color:#ffe49e;box-shadow:6cqw 14cqw,14cqw 7cqw #fff9,9cqw 20cqw #ffe1a3aa,24cqw 10cqw #fff6,42cqw 51cqw #fff6,92cqw 26cqw #fff4,94cqw 47cqw #fff9,79cqw 6cqw #fff8,86cqw 41cqw #ffffff68,67cqw 14cqw #fff8,95cqw 17cqw #fff4,82cqw 21cqw,9cqw 22cqw #fff4,87cqw 32cqw,22cqw 28cqw #fff8,53cqw 53cqw #fff7,71cqw 47cqw #fff6,97cqw 33cqw #fff5}
 .heartfelt .logo{background-image:url(assets/heartfelt-hd.webp);background-size:75% auto;background-position:67.5% 50%;filter:drop-shadow(0 .75cqw .8cqw #00161ad9)}
 .view.platinum{background:black}
-.platinum .logo{background-image:url(assets/platinum-title.png);background-size:82% auto;background-position:center -2.7cqw;mask-image:linear-gradient(90deg,transparent 9%,black 15% 85%,transparent 91%)}
+.platinum .world{background-image:url(assets/platinum-title.png);background-size:82% auto;background-position:center -2.7cqw;mask-image:linear-gradient(90deg,transparent 9%,black 15% 85%,transparent 91%);clip-path:polygon(0% 0%,100% 0%,100% 25.16%,80.47% 25.16%,74.19% 21.5%,66.31% 19.25%,63.89% 18.08%,60.13% 18.71%,59.23% 19.81%,57.26% 20.13%,56.09% 19.97%,55.11% 20.99%,54.57% 20.75%,54.21% 17.45%,52.69% 13.84%,52.24% 13.52%,51.16% 13.52%,49.91% 15.57%,48.21% 17.77%,46.59% 18.87%,40.5% 17.61%,38.71% 20.25%,37.1% 20.44%,35.04% 21.07%,34.23% 24.37%,31.27% 21.86%,28.23% 19.18%,23.3% 19.18%,16.31% 26.1%,0% 26.1%)}
 .view.anil{background:#174d64 url(assets/anil-title.png) 50% 59%/cover}
 .anil .world{background:linear-gradient(#09184020,#0a28532b)}
 .anil .logo{width:53%;height:auto;inset:auto;top:47%;left:50%;transform:translate(-50%,-50%);aspect-ratio:244/141;background:46% 6%/139.34% auto no-repeat url(assets/anil-logo.png);filter:drop-shadow(0 1px 3px #06285c50)}

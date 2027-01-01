@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="750" viewBox="200 80 690 250" stroke-linejoin="miter" stroke-miterlimit="5">
+  <title>Pokémon</title>
+  <defs>
+    <linearGradient id="sole" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="102" y2="302">
+      <stop stop-color="#ffda16"/><stop offset=".48" stop-color="#ffcc03"/><stop offset=".88" stop-color="#ffcf06"/><stop offset="1" stop-color="#ffdc1b"/>
+    </linearGradient>
+    <linearGradient id="blu" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="84" y2="320">
+      <stop stop-color="#2068b8"/><stop offset=".55" stop-color="#2656a8"/><stop offset="1" stop-color="#2a4998"/>
+    </linearGradient>
+    <linearGradient id="ombra" x2="0" y2="1">
+      <stop stop-color="#0b4985"/><stop offset="1" stop-color="#1b2c56"/>
+    </linearGradient>
+    <path id="p" fill-rule="evenodd" d="M231 168 Q275 142 306 143 C372 143 381 205 318 242 L333 298 299 307 258 192 245 198Z M302 179 315 228 C357 201 334 169 302 179Z"/>
+    <path id="k" d="M421 151 459 139 459 181 488 137 517 164 476 207 556 237 556 270 465 226 465 272 442 276 432 154 422 158Z"/>
+    <path id="e" fill-rule="evenodd" d="M550 211 582 180 Q562 167 549 190 Q544 201 550 211Z M566 210 594 194 616 210 C594 231 563 241 541 227 C512 209 515 180 536 161 C554 144 589 144 606 165Z M545 139 579 98 596 117Z"/>
+    <path id="m" d="M631 142 661 142 667 188 681 137 699 137 720 276 689 271 681 211 669 245 649 207 644 251 615 247Z"/>
+    <path id="n" d="M771 152 812 160 825 228 839 166 871 174 825 304 806 298 803 215 793 280 769 275 781 165 771 163Z"/>
+    <path id="o" fill-rule="evenodd" d="M358 243 C358 216 384 194 408 194 C431 194 444 213 436 236 C429 260 409 274 388 274 C370 274 358 261 358 243Z M417 211 C419 224 405 228 397 221 Q390 213 399 204 C376 206 370 234 391 240 C411 245 426 223 417 211Z"/>
+    <g id="nome">
+      <use href="#p"/><use href="#k"/><use href="#e"/><use href="#m"/><use href="#n"/>
+      <use href="#o"/><use href="#o" transform="translate(347 -9) scale(.99 .99)"/>
+    </g>
+  </defs>
+  <g stroke="url(#ombra)" stroke-width="23" fill="url(#ombra)" stroke-linejoin="miter" stroke-miterlimit="2.4">
+    <use href="#nome" x="-11" y="9.0"/>
+    <use href="#nome" x="-10" y="8.2"/>
+    <use href="#nome" x="-9" y="7.4"/>
+    <use href="#nome" x="-8" y="6.6"/>
+    <use href="#nome" x="-7" y="5.7"/>
+    <use href="#nome" x="-6" y="4.9"/>
+    <use href="#nome" x="-5" y="4.1"/>
+    <use href="#nome" x="-4" y="3.3"/>
+    <use href="#nome" x="-3" y="2.5"/>
+    <use href="#nome" x="-2" y="1.6"/>
+    <use href="#nome" x="-1" y="0.8"/>
+  </g>
+  <path d="M529 135 569 83 587 83 608 116 562 143Z" fill="#14477e"/>
+  <use href="#nome" stroke="url(#blu)" stroke-width="22" fill="url(#blu)" stroke-linejoin="miter" stroke-miterlimit="2.4"/>
+  <g fill="url(#sole)" stroke="#ffca05" stroke-width="1">
+    <use href="#p"/><use href="#k"/><use href="#m"/><use href="#n"/>
+    <g stroke-linejoin="miter" stroke-miterlimit="2.4" stroke="url(#blu)" stroke-width="19" paint-order="stroke fill">
+      <use href="#e"/><use href="#o"/><use href="#o" transform="translate(347 -9) scale(.99 .99)"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#fff39a" stroke-width="2.5" stroke-linecap="round" opacity=".58">
+    <path d="M237 169 Q290 138 325 150 M425 152 456 142 M467 174 489 142 M534 168 Q561 139 600 165 M560 130 579 105 M635 145H658 M683 140H696 M775 156 809 163 M842 170 866 176"/>
+    <path d="M364 231 Q377 196 408 197 M707 219 Q720 184 751 185"/>
+  </g>
+</svg>

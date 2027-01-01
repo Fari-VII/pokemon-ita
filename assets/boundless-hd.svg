@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2340" height="915" viewBox="180 270 780 305" stroke-linejoin="miter" stroke-miterlimit="5">
+  <title>Boundless Black 2</title>
+  <defs>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="319" y2="377">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#fafafa"/><stop offset=".5" stop-color="#b3b5b7"/><stop offset=".55" stop-color="#96999d"/><stop offset=".95" stop-color="#d7d8db"/><stop offset="1" stop-color="#989a9e"/>
+    </linearGradient>
+    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="409" y2="484">
+      <stop stop-color="#19191d"/><stop offset=".47" stop-color="#87878b"/><stop offset=".5" stop-color="#38383c"/><stop offset=".55" stop-color="#161719"/><stop offset="1" stop-color="#505155"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".87" y2=".65">
+      <stop stop-color="#e1fcff"/><stop offset=".4" stop-color="#0887c9"/><stop offset=".72" stop-color="#42d0fc"/><stop offset=".9" stop-color="#e7feff"/><stop offset="1" stop-color="#069ae6"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="392" y2="556">
+      <stop stop-color="#0068be"/><stop offset=".48" stop-color="#17b3f6"/><stop offset=".51" stop-color="#087bce"/><stop offset="1" stop-color="#00b6f1"/>
+    </linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" x="4" y="2" width="12" height="12">
+      <path d="M0 0H6V6H0ZM6 6H12V12H6Z" fill="#fff" opacity=".045"/>
+    </pattern>
+    <pattern id="blue-lines" patternUnits="userSpaceOnUse" x="2" y="2" width="44" height="15">
+      <path d="M1 1H41V5H1ZM8 10H36V12H8Z" fill="#003fb9" opacity=".39"/>
+    </pattern>
+    <g id="boundless" fill-rule="evenodd">
+      <path d="M198 320H254L261 327V342L256 347 263 353V368L254 376H198Z M209 330V342H248L251 339V333L248 330Z M209 352V366H248L252 363V355L249 352Z"/>
+      <path d="M269 330 279 320H327L337 330V366L327 376H279L269 366Z M280 335V361L285 366H321L326 361V335L321 330H285Z"/>
+      <path d="M344 320H355V361L360 366H395L400 361V320H411V366L401 376H354L344 366Z"/>
+      <path d="M418 320H429L479 360V320H490V376H479L429 336V376H418Z"/>
+      <path d="M497 320H553L564 331V365L553 376H497Z M508 330V366H548L553 361V335L548 330Z"/>
+      <path d="M571 320H582V366H624V376H571Z"/>
+      <path d="M632 320H689V330H643V342H686V352H643V366H689V376H632Z"/>
+      <path id="s" d="M696 327 703 320H756L763 327V339H752V333L749 330H710L707 333V339L710 342H756L763 349V368L755 376H704L696 368V357H707V363L710 366H749L752 363V355L749 352H703L696 345Z"/>
+      <use href="#s" x="75"/>
+    </g>
+    <g id="black" fill-rule="evenodd">
+      <path d="M205 412H288L308 429V439L299 447 308 455V466L287 482H205Z M228 431V439H283V431Z M228 456V463H283V456Z"/>
+      <path d="M318 412H342V457H414V482H340L318 464Z"/>
+      <path d="M422 482 462 412H496L535 482H508L502 471H455L449 482Z M469 452H489L483 437H476Z"/>
+      <path d="M538 430 558 412H634V434H564V459H634V482H558L538 465Z"/>
+      <path d="M645 412H669V435H693L716 412H748L709 447 748 482H714L691 457H669V482H645Z"/>
+    </g>
+    <path id="two" d="M766 462 795 406 843 390 880 403 893 437 873 475 829 518 901 503 880 518 898 526 876 536 887 547 762 557 776 520 832 466 848 441 835 432 817 440 803 462Z"/>
+  </defs>
+  <path fill="#fff" d="M831 276H842V279H838V289H835V279H831Z M844 276H848L852 284 856 276H860V289H857V280L853 289H851L847 280V289H844Z"/>
+  <use href="#boundless" fill="#050508" stroke="#050508" stroke-width="14" stroke-linejoin="round"/>
+  <use href="#boundless" y="2" fill="#45474a" stroke="#45474a" stroke-width="2"/>
+  <use href="#boundless" fill="url(#silver)" stroke="#eee" stroke-width=".8"/>
+  <defs><path id="plate" d="M191 397H293L306 407V397H357V443H430L454 397H503L521 428V421L549 397H707L690 415H697L716 399H787L730 448 779 495H544L525 481V495H501L495 485H461L455 495H336L314 478 293 495H191Z"/>
+  </defs>
+  <use href="#plate" fill="#080a0e" stroke="#383b44" stroke-width="3"/>
+  <use href="#plate" fill="url(#grid)"/>
+  <g stroke="#c1ecff" stroke-width="2">
+    <path fill="url(#ice)" d="M531 489 577 459 595 462 650 460 647 438 699 436 725 416 744 403 763 395 907 395 879 411 946 412 917 429 930 433 907 450 914 459 873 459 836 479 844 495 799 493 736 527 741 514 686 513 677 506 610 505 617 498 549 498 566 490Z"/>
+    <path d="M635 395H696L676 406H652Z" fill="#1fa1e6"/>
+  </g>
+  <path fill="#e1ffff" opacity=".66" d="M592 462 684 461 657 478Z M741 425 769 395 755 457Z M944 412 915 419 906 439Z M716 498 818 469 736 518Z M765 432 740 458 810 476Z"/>
+  <path fill="#0051b8" opacity=".6" d="M602 498 657 490 683 507Z M708 432 761 399 728 432Z M740 470 700 458 733 486Z M918 435 878 433 910 449Z"/>
+  <use href="#black" stroke="#16171a" stroke-width="14" fill="#212225"/>
+  <use href="#black" stroke="#fff" stroke-width="8" fill="url(#steel)" paint-order="stroke fill"/>
+  <use href="#black" fill="none" stroke="#dadde1" stroke-width="1.5"/>
+  <use href="#two" fill="#22282f" stroke="#14161d" stroke-width="18" stroke-miterlimit="7.5"/>
+  <use href="#two" fill="url(#blue)" stroke="white" stroke-width="9" stroke-miterlimit="7.5" paint-order="stroke fill"/>
+  <use href="#two" fill="url(#blue-lines)"/>
+  <use href="#two" fill="none" stroke="#024779" stroke-width="1.7"/>
+</svg>
