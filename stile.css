@@ -258,16 +258,19 @@ footer a{white-space:nowrap}
 .sinjoh .macos:hover{background:#172338}
 [data-theme="dark"] .sinjoh .macos{background:#405273}
 [data-theme="dark"] .sinjoh .macos:hover{background:#344563}
-.sinjoh-requirements{background:var(--tint);padding:15px 16px 19px;border-radius:12px;color:var(--copy);margin-top:24px}
-.sinjoh-requirements b{font-size:17px}
-.sinjoh-requirements p{font-size:14px;margin:0 0 12px}
-.sinjoh-requirements .base-game{margin:0;gap:9px;padding:9px 13px;font-size:15px;min-height:44px}
-.sinjoh-requirements .base-game .icon:first-child{width:19px;height:19px}
-.sinjoh-requirements .base-game small{margin:0 0 0 auto;color:var(--muted)}
-.sinjoh-requirements .base-game small+.icon{margin-left:0}
-.sinjoh-or{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:850;margin:15px 0 9px}
-.sinjoh-or:before,.sinjoh-or:after{content:"";height:1px;flex:1;background:currentColor;opacity:.28}
-.sinjoh-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* Giochi base di Sinjoh Chronicles e Kanto 5G */
+.game-bases{background:var(--tint);padding:15px 16px 19px;border-radius:12px;color:var(--copy);margin-top:24px}
+.guide .game-bases{margin:16px 0 20px}
+.game-bases b{font-size:17px}
+.game-bases p{font-size:14px;margin:0 0 12px}
+.game-bases .base-game{margin:0;gap:9px;padding:9px 13px;font-size:15px;min-height:44px}
+.game-bases .base-game .icon:first-child{width:19px;height:19px}
+.game-bases .base-game small{margin:0 0 0 auto;color:var(--muted)}
+.game-bases .base-game small+.icon{margin-left:0}
+.base-choice{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:850;margin:15px 0 9px}
+.base-choice:before,.base-choice:after{content:"";height:1px;flex:1;background:currentColor;opacity:.28}
+.base-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kanto5g .base-choice{color:var(--on-tint);margin-top:12px}
 .sinjoh .guide .steps p+p{margin-top:7px}
 .sinjoh .guide strong{overflow-wrap:anywhere}
 /* Kanto 5G. Il titolo e il paesaggio vengono dalla stessa schermata del gioco. */
@@ -352,14 +355,14 @@ footer a{white-space:nowrap}
 @media(max-width:760px){
   .sinjoh .panelhead h2{font-size:clamp(25px,5.6vw,34px)}
   .sinjoh-icon{width:33px;height:33px}
-  .sinjoh-requirements{padding:12px 12px 16px;margin-top:20px}
+  .game-bases{padding:12px 12px 16px;margin-top:20px}
 }
 @media(max-width:420px),(min-width:761px) and (max-width:915px){
-  .sinjoh-requirements .base-game{padding:8px;gap:6px;font-size:14px}
-  .sinjoh-requirements .base-game small,.sinjoh-or{font-size:13px}
-  .sinjoh-pair{gap:9px}
-  .sinjoh-pair .base-game{justify-content:center}
-  .sinjoh-pair .base-game .icon:last-child{display:none}
+  .game-bases .base-game{padding:8px;gap:6px;font-size:14px}
+  .game-bases .base-game small,.base-choice{font-size:13px}
+  .base-pair{gap:9px}
+  .base-pair .base-game{justify-content:center}
+  .base-pair .base-game .icon:last-child{display:none}
 }
 @media(max-width:590px){
   .sinjoh .panelhead{display:grid;grid-template-columns:auto 1fr auto;column-gap:9px;row-gap:4px}
@@ -371,7 +374,7 @@ footer a{white-space:nowrap}
   .sinjoh .downloads small{font-size:13px}
 }
 @media(max-width:370px){
-  .sinjoh-requirements>.base-game .icon:last-child{display:none}
+  .game-bases>.base-game .icon:last-child{display:none}
   .sinjoh .downloads .button{gap:8px;padding:12px 10px}
   .sinjoh .downloads small{font-size:12px}
   .sinjoh .downloads .icon:last-child{width:19px}
