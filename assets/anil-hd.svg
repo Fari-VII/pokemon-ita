@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1422" viewBox="151.333 26.333 800 474" stroke-linejoin="round" stroke-linecap="round">
+  <title>Pokémon Añil</title>
+  <defs>
+    <linearGradient id="azul" x2="0" y2="1">
+      <stop stop-color="#000629"/><stop offset=".46" stop-color="#00076e"/><stop offset="1" stop-color="#001f9d"/>
+    </linearGradient>
+    <linearGradient id="tinta" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="143" y2="310">
+      <stop stop-color="#000d48"/><stop offset=".52" stop-color="#001766"/><stop offset="1" stop-color="#073b82"/>
+    </linearGradient>
+    <linearGradient id="anil" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-12" y2="85">
+      <stop stop-color="#030659"/><stop offset=".38" stop-color="#0617a3"/><stop offset=".72" stop-color="#0756f2"/><stop offset="1" stop-color="#198aff"/>
+    </linearGradient>
+    <linearGradient id="ala" x2=".28" y2="1">
+      <stop stop-color="#396bff"/><stop offset=".35" stop-color="#1037db"/><stop offset=".71" stop-color="#0018b8"/><stop offset="1" stop-color="#0029d5"/>
+    </linearGradient>
+    <!-- Lettere comuni alle copertine del portale -->
+    <path id="p" fill-rule="evenodd" d="M231 168 Q275 142 306 143 C372 143 381 205 318 242 L333 298 299 307 258 192 245 198Z M302 179 315 228 C357 201 334 169 302 179Z"/>
+    <path id="k" d="M421 151 459 139 459 181 488 137 517 164 476 207 556 237 556 270 465 226 465 272 442 276 432 154 422 158Z"/>
+    <path id="e" fill-rule="evenodd" d="M550 211 582 180 Q562 167 549 190 Q544 201 550 211Z M566 210 594 194 616 210 C594 231 563 241 541 227 C512 209 515 180 536 161 C554 144 589 144 606 165Z M545 139 579 98 596 117Z"/>
+    <path id="m" d="M631 142 661 142 667 188 681 137 699 137 720 276 689 271 681 211 669 245 649 207 644 251 615 247Z"/>
+    <path id="n" d="M771 152 812 160 825 228 839 166 871 174 825 304 806 298 803 215 793 280 769 275 781 165 771 163Z"/>
+    <path id="o" fill-rule="evenodd" d="M358 243 C358 216 384 194 408 194 C431 194 444 213 436 236 C429 260 409 274 388 274 C370 274 358 261 358 243Z M417 211 C419 224 405 228 397 221 Q390 213 399 204 C376 206 370 234 391 240 C411 245 426 223 417 211Z"/>
+    <g id="nome">
+      <use href="#p"/><use href="#k"/><use href="#e"/><use href="#m"/><use href="#n"/>
+      <use href="#o"/><use href="#o" transform="translate(347 -9) scale(.99 .99)"/>
+    </g>
+    <path id="ala-sinistra" d="M-101 -13 L-142 2 -143 13 Q-181 8 -199 26 Q-217 44 -211 85 L-174 72 -172 58 Q-137 62 -119 48 Q-96 31 -101 -13Z"/>
+    <g id="titolo" fill-rule="evenodd">
+      <path d="M-94 80V52L-81 0H-55L-42 52V80H-63V65H-73V80Z M-73 50H-63L-68 12Z"/>
+      <path d="M-32 80V10 Q-14 10 -3 25V10H14V80H-5V52Q-5 36 -14 30V80Z"/>
+      <path d="M-34 3Q-32 -19 -15 -16 C-6 -15 -1 -9 5 -16 H21 Q18 6 2 4 C-8 3 -12 -3 -17 3Z"/>
+      <path d="M25 0 H46V80H25Z M57 0H78V64H100V80H57Z"/>
+    </g>
+    <g id="base">
+      <use href="#ala-sinistra"/>
+      <use href="#ala-sinistra" transform="scale(-1 1)"/>
+      <use href="#titolo"/>
+    </g>
+  </defs>
+  <g transform="translate(551.333 345) scale(1.235)">
+    <use href="#base" y="2" stroke="#031260" fill="#031260" stroke-width="46"/>
+    <use href="#base" stroke="#1032a9" fill="#1032a9" stroke-width="33"/>
+    <use href="#base" stroke="#9abaff" fill="#9abaff" stroke-width="21"/>
+    <use href="#base" stroke="white" fill="white" stroke-width="15"/>
+    <use href="#ala-sinistra" fill="url(#ala)"/>
+    <use href="#ala-sinistra" transform="scale(-1 1)" fill="url(#ala)"/>
+    <use href="#titolo" fill="url(#anil)"/>
+  </g>
+  <g stroke-linejoin="miter" stroke-miterlimit="1.85">
+    <use href="#nome" y="2" stroke="#92bcff" stroke-width="71" fill="#92bcff"/>
+    <use href="#nome" y="2" stroke="url(#azul)" stroke-width="61" fill="url(#azul)"/>
+    <use href="#nome" y="3" stroke="#000835" stroke-width="38" fill="#000835"/>
+    <use href="#nome" stroke="#fff" stroke-width="28" fill="#fff"/>
+  </g>
+  <g stroke="#39a4ff" stroke-width="3" fill="url(#tinta)" paint-order="stroke fill">
+    <use href="#p"/><use href="#k"/><use href="#m"/><use href="#n"/>
+    <g stroke="#fff" stroke-width="24" paint-order="stroke fill">
+      <use href="#e"/><use href="#o"/><use href="#o" transform="translate(347 -9) scale(.99 .99)"/>
+    </g>
+  </g>
+  <path d="M308 184 Q337 179 318 215Z" fill="#fff"/>
+  <g fill="none" stroke="#77caff" stroke-width="2.4" opacity=".8">
+    <path d="M237 169 Q290 138 325 150 M425 152 456 142 M467 174 489 142 M534 168 Q561 139 600 165 M557 128 579 103 M635 145H658 M683 140H696 M775 156 809 163 M842 170 866 176"/>
+    <path d="M364 231 Q377 196 408 197 M707 219 Q720 184 751 185"/>
+  </g>
+</svg>
