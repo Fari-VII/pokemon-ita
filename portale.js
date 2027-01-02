@@ -9,7 +9,8 @@ const games=[
  ['anil','Pokémon Añil','APP','ITA','Kanto','Windows e Android','Esplora Kanto su PC o Android con l’italiano già incluso.','app','354 75% 51%'],
  ['sinjoh','Sinjoh Chronicles','APP','Windows · Beta 0.5.0','Sinjoh','Windows, macOS e Android','Le Cronache di Sinjoh in italiano, per computer e Android.','app','189 66% 40%'],
  ['wishes','Wishes of Tomorrow','GBA','1.3.1 · ITA beta 0.9','Wishes','Pokémon Smeraldo in inglese','Una sola patch per il gioco e la traduzione italiana.','gb','237 29% 26%'],
- ['kanto5g','Pokémon Kanto 5G','WEB','1.0.0','Kanto','Web, computer e dispositivi mobili','Riscopri Kanto in italiano. Gioca dal browser o scarica la versione per il tuo dispositivo.','app','16 91% 52%']
+ ['kanto5g','Pokémon Kanto 5G','WEB','1.0.0','Kanto','Web, computer e dispositivi mobili','Riscopri Kanto in italiano. Gioca dal browser o scarica la versione per il tuo dispositivo.','app','16 91% 52%'],
+ ['radicalred','Pokémon Radical Red','GBA','4.1 · ITA','Kanto','Pokémon Rosso Fuoco in inglese, versione 1.0','Applica la patch italiana direttamente a FireRed 1.0.','gb','353 80% 42%']
 ].map(([id,name,short,ver,region,base,desc,kind,color],i)=>({id,name,short,ver,region,base,desc,kind,color,i,patch:kind!=='app',label:({NDS:'Nintendo DS',GBA:'Game Boy Advance',APP:'Download diretto',WEB:'Web e app'})[short]}));
 const symbols={
  link:'<path d="M8 11 5.2 13.8a3.65 3.65 0 0 0 5.2 5.2l3.1-3.1M16 13l2.8-2.8a3.65 3.65 0 0 0-5.2-5.2l-3.1 3.1M9 15l6-6"/>',
@@ -82,6 +83,7 @@ const aliases={
   anil:'pc apk',
   sinjoh:'cronache di sinjoh pc mac apk',
   wishes:'emerald smeraldo usa',
+  radicalred:'fire red firered rossofuoco usa europa rev 0 bpre rr dd88761c',
   kanto5g:'k5 windows mac macos linux ios iphone ipad android apk browser'
 };
 const words=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
@@ -361,7 +363,7 @@ function setupPicker(picker) {
     options.forEach(i=>i.disabled=true);
     try {
       if (!window.isSecureContext || !window.Worker || !window.crypto?.subtle) throw Error();
-      const worker=new Worker('worker.js?v=bb2111-1850ddfc');
+      const worker=new Worker('worker.js?v=rr-d460f40a');
       job=worker;
       worker.onerror=()=>{if (job===worker) finish(false,'Elaborazione interrotta. Libera memoria o usa un browser aggiornato su PC.');};
       worker.onmessage=({data})=>{

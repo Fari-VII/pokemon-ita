@@ -48,6 +48,12 @@ const steps = {
     sha:'c0fa6baa896121e9915bac41c0d6afddd93c9b568d42742883da8efff225548b',
     filename:'Platinum-Reforged-ITA-v0.8.2-beta.nds'
   },
+  radicalred: {
+    url:'patch/RadicalRedITA.bps',output:32*MB,
+    filename:'Pokemon-Radical-Red-4.1-ITA.gba',
+    title:'Radical Red 4.1 ITA',bytes:13061261,from:'DD88761C',to:'D460F40A',
+    sha:'5601eadd8cda2fc1d6364facb4d11ac1117cc2e804fdd25a8490cd6c3550d5c2'
+  },
   wishes: {
     url:'patch/Wishes-of-Tomorrow-ITA-0.9-da-Emerald-USA.bps',output:32*MB,
     filename:'Pokemon-Wishes-of-Tomorrow-ITA-Beta-0.9.gba',
@@ -164,6 +170,11 @@ function route(code,edition) {
     if (code==='66702C35'||code==='B5CCF118'||code==='F13A22E4') throw Error('Hai Reforged in inglese. La patch include già Reforged. Scegli Platinum USA 1.1 (Rev. 1) senza modifiche.');
     throw Error('File incompatibile (CRC32 '+code+'). Serve Platinum USA Rev. 1 senza modifiche, in inglese. Platino in italiano e Reforged già installato non sono compatibili.');
   }
+  if (edition==='radicalred') {
+    if (code===steps.radicalred.from) return [steps.radicalred];
+    if (code==='84EE4776') throw Error('Hai FireRed 1.1 (Rev 1). Scegli la versione 1.0 in inglese, senza modifiche.');
+    throw Error('File incompatibile (CRC32 '+code+'). Serve FireRed 1.0 in inglese (USA/Europa). Rosso Fuoco in italiano e i giochi già modificati non sono compatibili.');
+  }
   if (edition==='wishes') {
     if (code===steps.wishes.from) return [steps.wishes];
     throw Error('File incompatibile (CRC32 '+code+'). Per Wishes of Tomorrow serve Pokémon Emerald USA/Europa in inglese. Smeraldo italiano non è compatibile.');
@@ -183,13 +194,18 @@ function route(code,edition) {
 }
 async function run({file,edition}) {
   const wishes=edition==='wishes';
-  const gba=edition==='quetzal'||wishes;
+  const radical=edition==='radicalred';
+  const gba=edition==='quetzal'||wishes||radical;
   const heart=edition==='heartDefault'||edition==='heartZoom';
   const platinum=edition==='platinum';
   if (/\.(zip|rar|7z)$/i.test(file.name)) throw Error('Estrai prima l’archivio. Poi scegli il file '+(gba?'.gba':'.nds')+' che trovi al suo interno.');
   if (!file.name.toLowerCase().endsWith(gba?'.gba':'.nds')) throw Error('Seleziona un file '+(gba?'.gba per Game Boy Advance.':'.nds per Nintendo DS.'));
   if (gba && file.size===32*MB) {
     const code=hex(crc32(readLocal(file,0,file.size)));
+    if (radical) {
+      if (code===steps.radicalred.to) throw Error('Hai già '+steps.radicalred.title+'. Apri questo file nel tuo emulatore GBA.');
+      throw Error('Questo file da 32 MiB non è il gioco base. Scegli FireRed 1.0 in inglese da 16 MiB, senza modifiche.');
+    }
     if (wishes) {
       if (code===steps.wishes.to) throw Error('Hai già '+steps.wishes.title+'. Apri questo file nel tuo emulatore GBA.');
       if (['1639BF46','B7162C06'].includes(code)) throw Error('Hai Wishes of Tomorrow ITA beta 0.8. Conserva una copia del salvataggio e riparti da Emerald in inglese per creare la 0.9.');
@@ -202,6 +218,7 @@ async function run({file,edition}) {
     if (['5658A592','992081BD'].includes(code)) throw Error('Hai Quetzal ITA 7B22. Per correggere il blocco a Johto, riparti da Emerald USA/Europa in inglese e conserva il salvataggio .sav.');
     if (code===steps.quetzal.to) throw Error('Hai già '+steps.quetzal.title+'. Apri direttamente questo file nel tuo emulatore GBA.');
   }
+  if (radical && file.size!==16*MB) throw Error('Serve FireRed 1.0 in inglese da 16 MiB. Estrai il file .gba completo.');
   if (heart) {
     if (![128*MB,207937504,221700636].includes(file.size)) throw Error('Usa HeartGold USA da 128 MiB o Heartfelt Gold 1.0.15 in inglese. Estrai prima il file .nds completo.');
   } else if (platinum) {

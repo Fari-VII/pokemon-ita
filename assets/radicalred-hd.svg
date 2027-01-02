@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 202" width="1600" height="808">
+ <title>Radical Red</title>
+ <defs>
+  <linearGradient id="argento" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".52" stop-color="#f8f6f7"/><stop offset="1" stop-color="#d4d0d5"/>
+  </linearGradient>
+  <path id="r" fill-rule="evenodd" d="M1 0H24Q45 0 45 21Q45 34 33 39L46 66H28L17 42H16V66H1ZM16 13V29H21Q29 29 29 21T21 13Z"/>
+  <path id="a" fill-rule="evenodd" d="M14 0H35L49 66H32L30 53H18L16 66H0ZM24 15L20 40H28Z"/>
+  <path id="d" fill-rule="evenodd" d="M1 0H21Q48 0 48 33T21 66H1ZM17 14V52H20Q31 52 31 33T20 14Z"/>
+  <path id="i" d="M0 0H16V66H0Z"/>
+  <path id="c" d="M42 3L39 18Q34 14 29 14Q17 14 17 33T29 52Q34 52 39 48L42 63Q36 67 26 67Q0 67 0 33T26-1Q36-1 42 3Z"/>
+  <path id="l" d="M1 0H17V51H39V66H1Z"/>
+  <path id="e" d="M1 0H40V14H17V25H37V40H17V52H40V66H1Z"/>
+  <g id="letters">
+   <use href="#r" transform="translate(11 31) rotate(-10)"/>
+   <use href="#a" transform="translate(70 21) rotate(-6.5)"/>
+   <use href="#d" transform="translate(133 14) rotate(-3.2)"/>
+   <use href="#i" x="195" y="12"/>
+   <use href="#c" transform="translate(226 11) rotate(3)"/>
+   <use href="#a" transform="translate(286 15) rotate(6.5)"/>
+   <use href="#l" transform="translate(348 23) rotate(10)"/>
+   <g transform="translate(105 102) scale(1.16)">
+    <use href="#r"/><use href="#e" x="58"/><use href="#d" x="112"/>
+   </g>
+  </g>
+ </defs>
+ <g fill="#0e0b15" stroke-linejoin="round" stroke="#0e0b15">
+  <use href="#letters" stroke-width="20" y="7"/>
+  <use href="#letters" stroke-width="18"/>
+ </g>
+ <use href="#letters" fill="url(#argento)"/>
+</svg>

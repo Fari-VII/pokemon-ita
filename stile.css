@@ -404,6 +404,21 @@ dialog{scroll-padding-top:62px}
 }
 .platinum .logo{background-image:url(assets/pokemon-giallo-blu.svg);background-size:61.83% auto;background-position:17.92cqw 7.17cqw}
 .platinum .logo::after{content:'';position:absolute;inset:0;background-repeat:no-repeat;background-image:url(assets/platinum-reforged-hd.png);background-position:14.74cqw 30.18cqw;background-size:68.46% auto}
+.view.radicalred{background:#360f20 url(assets/radicalred-kanto.svg) center/cover no-repeat}
+.radicalred .logo{
+ inset:50% auto auto 50%;width:67%;aspect-ratio:690/250;
+ transform:translate(-50.048%,-23.45cqw);
+ filter:drop-shadow(0 1.15cqw 1cqw #13000899)
+}
+.radicalred .logo::before,.radicalred .logo::after{content:'';position:absolute;display:block}
+.radicalred .logo::before{
+ inset:0;background:url(assets/pokemon-giallo-blu.svg) center/contain no-repeat;
+ filter:grayscale(1) contrast(1.45) brightness(1.12) drop-shadow(0 .45cqw .1cqw #070614)
+}
+.radicalred .logo::after{
+ width:45cqw;aspect-ratio:400/202;top:24.7cqw;left:11cqw;
+ background:url(assets/radicalred-hd.svg) center/contain no-repeat
+}
 .view.quetzal{background:#15002a}
 .quetzal .world{background:linear-gradient(#15002a 30%,#051619 87%)}
 .quetzal .world::after{content:'';position:absolute;inset:0;background:#100020 url(assets/quetzal-title.png) 50% 3.45cqw/100% auto no-repeat;filter:brightness(1.32);mask-image:linear-gradient(180deg,#000 49%,#0009 68%,#0005 100%)}
@@ -695,6 +710,7 @@ html:not([data-mode]) .picker{display:none}
 .percent{font-variant-numeric:tabular-nums}
 .percent:not(:empty){display:block;font-weight:650;font-size:0.875rem}
 .record .status:has(+.percent:not(:empty)){margin-bottom:0}
+.record .gameHeading h1:focus-visible{outline-offset:0}
 .record .guide:focus-visible,.record .action:focus-visible{border-radius:4px}
 header .wrap{min-width:0}
 dialog{scroll-padding-top:6rem}
