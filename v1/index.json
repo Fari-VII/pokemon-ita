@@ -64,6 +64,14 @@
       "version": "1.0.0",
       "sha256": "ad12e99619c3fbb5d6bc43da65efd46518af20ace228f5dc9f5c2e508b54fee5",
       "bytes": 185240
+    },
+    {
+      "id": "radicalred",
+      "title": "Pokémon Radical Red",
+      "platform": "GBA",
+      "version": "4.1 · ITA",
+      "sha256": "888eeb5d845098e70eaf75771564e324f3e24441528e397f8db4616a3ee48bc9",
+      "bytes": 215069
     }
   ]
 }
