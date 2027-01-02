@@ -72,6 +72,14 @@
       "version": "4.1 · ITA",
       "sha256": "888eeb5d845098e70eaf75771564e324f3e24441528e397f8db4616a3ee48bc9",
       "bytes": 215069
+    },
+    {
+      "id": "modernemerald",
+      "title": "Pokémon Modern Emerald",
+      "platform": "GBA",
+      "version": "3.6 · ITA 0.9.2",
+      "sha256": "3825957892f8945f37dace98ded4245ef9aa0e2ea74a42dd2af1ab8890f04674",
+      "bytes": 217584
     }
   ]
 }
