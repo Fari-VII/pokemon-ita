@@ -422,7 +422,7 @@ dialog{scroll-padding-top:62px}
 .view.modernemerald{background:#005e67 url(assets/modernemerald-hoenn.svg) center/cover no-repeat}
 .modernemerald .logo{
  inset:50% auto auto 50%;width:67%;aspect-ratio:690/250;
- transform:translate(-50.048%,-19.045cqw);
+ transform:translate(-50.048%,-20.065cqw);
  filter:drop-shadow(0 1.15cqw 1cqw #001320a6)
 }
 .modernemerald .logo::before,.modernemerald .logo::after{content:'';position:absolute;display:block}
@@ -431,8 +431,8 @@ dialog{scroll-padding-top:62px}
  filter:drop-shadow(0 .45cqw .1cqw #070614)
 }
 .modernemerald .logo::after{
- width:55cqw;aspect-ratio:432/122;top:23.1cqw;left:6cqw;
- background:url(assets/modernemerald-hd.svg) center/contain no-repeat
+ width:55cqw;aspect-ratio:432/122;top:25.05cqw;left:6.032cqw;
+ background:url(assets/modernemerald-hd.svg?v=2) center/contain no-repeat
 }
 .view.quetzal{background:#15002a}
 .quetzal .world{background:linear-gradient(#15002a 30%,#051619 87%)}

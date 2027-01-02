@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1728" height="488" viewBox="0 0 432 122">
  <title>Smeraldo Moderno</title>
  <defs>
-  <linearGradient id="perla" x2="0" y2="1">
+  <linearGradient id="perla" gradientUnits="userSpaceOnUse" x2="0" y2="50">
    <stop stop-color="#fff"/><stop offset=".47" stop-color="#fafcff"/><stop offset=".5" stop-color="#e0e9f4"/><stop offset="1" stop-color="#fff"/>
   </linearGradient>
   <path id="s" d="M40 3L37 15Q29 11 22 11Q16 11 16 15C16 20 42 17 42 34Q42 51 20 51Q9 51 1 47L4 34Q12 39 21 39Q27 39 27 35C27 30 1 33 1 16Q1-1 22-1Q33-1 40 3Z"/>
@@ -13,26 +13,31 @@
   <path id="d" fill-rule="evenodd" d="M1 0H22Q49 0 49 25T22 50H1ZM17 12V38H21Q33 38 33 25T21 12Z"/>
   <path id="o" fill-rule="evenodd" d="M25-1Q50-1 50 25T25 51T0 25T25-1ZM25 12Q16 12 16 25T25 38T34 25T25 12Z"/>
   <path id="n" d="M1 0H17L35 26V0H50V50H34L16 24V50H1Z"/>
-  <g id="smeraldo">
-   <use href="#s" transform="translate(4 43) rotate(-17)"/>
-   <use href="#m" transform="translate(53 28) rotate(-13)"/>
-   <use href="#e" transform="translate(111 15) rotate(-7)"/>
-   <use href="#r" transform="translate(158 9) rotate(-2.7)"/>
-   <use href="#a" transform="translate(212 7) rotate(2)"/>
-   <use href="#l" transform="translate(271 11) rotate(7)"/>
-   <use href="#d" transform="translate(318 17) rotate(12)"/>
-   <use href="#o" transform="translate(379 31) rotate(17)"/>
+  <g id="smeraldo" transform="translate(-.5 9)">
+   <use href="#s" x="12"/><use href="#m" x="60"/><use href="#e" x="118"/>
+   <use href="#r" x="162"/><use href="#a" x="214"/><use href="#l" x="269"/>
+   <use href="#d" x="314"/><use href="#o" x="370"/>
   </g>
-  <g id="moderno" transform="translate(85 72) scale(.674 .696)">
+  <g id="moderno" transform="translate(61.6 71) scale(.8)">
    <use href="#m"/><use href="#o" x="61"/><use href="#d" x="118"/>
-   <use href="#e" x="174"/><use href="#r" x="221"/><use href="#n" x="276"/><use href="#o" x="334"/>
+   <use href="#e" x="175"/><use href="#r" x="223"/><use href="#n" x="278"/><use href="#o" x="335"/>
   </g>
   <g id="titolo"><use href="#smeraldo"/><use href="#moderno"/></g>
  </defs>
- <path fill="#060915" d="M75 48L357 47L333 95H100Z"/>
- <g stroke-linejoin="round" fill="#060915" stroke="#060915">
-  <use href="#titolo" y="5" stroke-width="14"/>
-  <use href="#titolo" stroke-width="12"/>
+ <g fill="#050d1c">
+  <rect x="329" y="17" width="21" height="34" rx="8"/>
+  <ellipse cx="394.5" cy="34" rx="14" ry="18"/>
+  <g transform="translate(61.6 71) scale(.8)">
+   <ellipse cx="86" cy="25" rx="14" ry="18"/>
+   <ellipse cx="360" cy="25" rx="14" ry="18"/>
+   <path d="M259 24H284V47H265Z"/>
+   <rect x="126" y="6" width="31" height="38" rx="8"/>
+  </g>
+ </g>
+ <g fill="#050d1c" stroke="#050d1c" stroke-linejoin="round">
+  <path d="M24 33H372V45H355L345 92H83L73 49H24Z"/>
+  <use href="#titolo" y="3" stroke-width="14"/>
+  <use href="#titolo" stroke-width="13"/>
  </g>
  <use href="#titolo" fill="url(#perla)"/>
 </svg>
