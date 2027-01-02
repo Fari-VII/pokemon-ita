@@ -54,6 +54,12 @@ const steps = {
     title:'Radical Red 4.1 ITA',bytes:13061261,from:'DD88761C',to:'D460F40A',
     sha:'5601eadd8cda2fc1d6364facb4d11ac1117cc2e804fdd25a8490cd6c3550d5c2'
   },
+  modernemerald: {
+    url:'patch/Modern-Emerald-3.6-ITA-0.9.2-da-Emerald-USA.bps',output:32*MB,
+    filename:'Pokemon-Modern-Emerald-3.6-ITA-0.9.2.gba',
+    title:'Modern Emerald 3.6 ITA 0.9.2',bytes:9141360,from:'1F1C08FB',to:'EB3B6A1B',
+    sha:'e424c144dbb12970a4f680b301a13de4051274ee39251705f72eecd3fc7a6338'
+  },
   wishes: {
     url:'patch/Wishes-of-Tomorrow-ITA-0.9-da-Emerald-USA.bps',output:32*MB,
     filename:'Pokemon-Wishes-of-Tomorrow-ITA-Beta-0.9.gba',
@@ -175,9 +181,10 @@ function route(code,edition) {
     if (code==='84EE4776') throw Error('Hai FireRed 1.1 (Rev 1). Scegli la versione 1.0 in inglese, senza modifiche.');
     throw Error('File incompatibile (CRC32 '+code+'). Serve FireRed 1.0 in inglese (USA/Europa). Rosso Fuoco in italiano e i giochi già modificati non sono compatibili.');
   }
-  if (edition==='wishes') {
-    if (code===steps.wishes.from) return [steps.wishes];
-    throw Error('File incompatibile (CRC32 '+code+'). Per Wishes of Tomorrow serve Pokémon Emerald USA/Europa in inglese. Smeraldo italiano non è compatibile.');
+  if (edition==='wishes'||edition==='modernemerald') {
+    if (code===steps[edition].from) return [steps[edition]];
+    const game=edition==='wishes'?'Wishes of Tomorrow':'Modern Emerald';
+    throw Error('File incompatibile (CRC32 '+code+'). Per '+game+' serve Pokémon Emerald USA/Europa in inglese. Smeraldo italiano non è compatibile.');
   }
   if (edition==='quetzal') {
     if (code==='1F1C08FB') return [steps.quetzal];
@@ -195,7 +202,8 @@ function route(code,edition) {
 async function run({file,edition}) {
   const wishes=edition==='wishes';
   const radical=edition==='radicalred';
-  const gba=edition==='quetzal'||wishes||radical;
+  const modern=edition==='modernemerald';
+  const gba=edition==='quetzal'||wishes||radical||modern;
   const heart=edition==='heartDefault'||edition==='heartZoom';
   const platinum=edition==='platinum';
   if (/\.(zip|rar|7z)$/i.test(file.name)) throw Error('Estrai prima l’archivio. Poi scegli il file '+(gba?'.gba':'.nds')+' che trovi al suo interno.');
@@ -205,6 +213,10 @@ async function run({file,edition}) {
     if (radical) {
       if (code===steps.radicalred.to) throw Error('Hai già '+steps.radicalred.title+'. Apri questo file nel tuo emulatore GBA.');
       throw Error('Questo file da 32 MiB non è il gioco base. Scegli FireRed 1.0 in inglese da 16 MiB, senza modifiche.');
+    }
+    if (modern) {
+      if (code===steps.modernemerald.to) throw Error('Hai già '+steps.modernemerald.title+'. Apri questo file nel tuo emulatore GBA.');
+      throw Error('La patch include già Modern Emerald. Scegli Emerald USA/Europa in inglese da 16 MiB, senza modifiche.');
     }
     if (wishes) {
       if (code===steps.wishes.to) throw Error('Hai già '+steps.wishes.title+'. Apri questo file nel tuo emulatore GBA.');

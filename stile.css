@@ -419,6 +419,21 @@ dialog{scroll-padding-top:62px}
  width:45cqw;aspect-ratio:400/202;top:24.7cqw;left:11cqw;
  background:url(assets/radicalred-hd.svg) center/contain no-repeat
 }
+.view.modernemerald{background:#005e67 url(assets/modernemerald-hoenn.svg) center/cover no-repeat}
+.modernemerald .logo{
+ inset:50% auto auto 50%;width:67%;aspect-ratio:690/250;
+ transform:translate(-50.048%,-19.045cqw);
+ filter:drop-shadow(0 1.15cqw 1cqw #001320a6)
+}
+.modernemerald .logo::before,.modernemerald .logo::after{content:'';position:absolute;display:block}
+.modernemerald .logo::before{
+ inset:0;background:url(assets/pokemon-giallo-blu.svg) center/contain no-repeat;
+ filter:drop-shadow(0 .45cqw .1cqw #070614)
+}
+.modernemerald .logo::after{
+ width:55cqw;aspect-ratio:432/122;top:23.1cqw;left:6cqw;
+ background:url(assets/modernemerald-hd.svg) center/contain no-repeat
+}
 .view.quetzal{background:#15002a}
 .quetzal .world{background:linear-gradient(#15002a 30%,#051619 87%)}
 .quetzal .world::after{content:'';position:absolute;inset:0;background:#100020 url(assets/quetzal-title.png) 50% 3.45cqw/100% auto no-repeat;filter:brightness(1.32);mask-image:linear-gradient(180deg,#000 49%,#0009 68%,#0005 100%)}
