@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "boundless",
+      "title": "Boundless Black 2",
+      "platform": "NDS",
+      "version": "1.1.0",
+      "sha256": "a8177696daadb251a694906f00a3b02b9becfe95bbc670ab2787528cae1bcbdf",
+      "bytes": 398810
+    },
+    {
+      "id": "quetzal",
+      "title": "Pokémon Quetzal",
+      "platform": "GBA",
+      "version": "7B22-J5",
+      "sha256": "889bd1a1d355e473e1c8158e3d7a590e82948ba679052b732515168df4096802",
+      "bytes": 363915
+    },
+    {
+      "id": "heartfelt",
+      "title": "Heartfelt Gold",
+      "platform": "NDS",
+      "version": "1.0.15",
+      "sha256": "2a8b875214fa639882c483838aff6cd47f4d9a55ccdb976e33a8f449f24b6fae",
+      "bytes": 561180
+    },
+    {
+      "id": "platinum",
+      "title": "Platinum Reforged",
+      "platform": "NDS",
+      "version": "0.8.2 beta",
+      "sha256": "8804e0a30dc049d231934f805e6415dcfdfe6a373d217e4c65b7f0d7c3d7407a",
+      "bytes": 233244
+    },
+    {
+      "id": "anil",
+      "title": "Pokémon Añil",
+      "platform": "APP",
+      "version": "ITA",
+      "sha256": "dbe4f7c5642881bd252316edc417830e07a6370221d8e9e85cb5765616979c5b",
+      "bytes": 362973
+    },
+    {
+      "id": "sinjoh",
+      "title": "Cronache di Sinjoh",
+      "platform": "APP",
+      "version": "Windows · Beta 0.5.0",
+      "sha256": "c6fde6207c964a39f366b9ea6bfb00bf625f9c8f9cdb1a76731fb301ba357c2d",
+      "bytes": 485596
+    },
+    {
+      "id": "wishes",
+      "title": "Wishes of Tomorrow",
+      "platform": "GBA",
+      "version": "1.3.1 · ITA beta 0.9",
+      "sha256": "fcfb3a9a7571924e6b53ab8abb0276dd571937d2b37d9800e5da909ea9ed418b",
+      "bytes": 560770
+    },
+    {
+      "id": "kanto5g",
+      "title": "Pokémon Kanto 5G",
+      "platform": "WEB",
+      "version": "1.0.0",
+      "sha256": "ad12e99619c3fbb5d6bc43da65efd46518af20ace228f5dc9f5c2e508b54fee5",
+      "bytes": 185240
+    }
+  ]
+}
